@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="ClimaNow — Live weather information, forecasts and local time for cities around the world."
+    >
+
+    <title>ClimaNow — Live Weather</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         CHRISTMAS DECORATION
+    ========================== -->
+
+    <div id="christmasLights" class="christmas-lights"></div>
+
+    <div id="snowContainer" class="snow-container"></div>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <span>☁️</span>
+
+            <strong>ClimaNow</strong>
+
+        </div>
+
+
+        <nav>
+
+            <a href="#weather">
+                Weather
+            </a>
+
+            <a href="#forecast-section">
+                Forecast
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+        </nav>
+
+
+        <button
+            id="themeBtn"
+            class="theme-btn"
+            aria-label="Toggle theme">
+
+            🌙
+
+        </button>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <main>
+
+        <section class="hero">
+
+            <!-- CHRISTMAS BADGE -->
+
+            <div
+                id="seasonBadge"
+                class="season-badge">
+
+                🎄 Christmas Season
+
+            </div>
+
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    LIVE WEATHER INFORMATION
+                </p>
+
+
+                <h1>
+
+                    Weather information,
+
+                    <span>
+                        wherever you are.
+                    </span>
+
+                </h1>
+
+
+                <p class="hero-text">
+
+                    Get accurate weather information,
+                    local time, forecasts and more
+                    for cities around the world.
+
+                </p>
+
+
+                <!-- CHRISTMAS MESSAGE -->
+
+                <div
+                    id="christmasMessage"
+                    class="christmas-message">
+
+                    🎄 Merry Christmas from ClimaNow! 🎅
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="search-container">
+
+                    <div class="search-box">
+
+                        <input
+                            type="text"
+                            id="cityInput"
+                            placeholder="Search for a city..."
+                            autocomplete="off"
+                        >
+
+                        <button id="searchBtn">
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="suggestions"
+                        class="suggestions">
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="locationBtn"
+                    class="location-btn">
+
+                    📍 Use My Location
+
+                </button>
+
+
+                <p id="message"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CURRENT WEATHER
+        ========================== -->
+
+        <section
+            id="weather"
+            class="weather-section">
+
+            <div class="current-weather">
+
+
+                <div class="weather-heading">
+
+                    <div>
+
+                        <p class="small-label">
+                            CURRENT WEATHER
+                        </p>
+
+
+                        <h2 id="cityName">
+                            Search for a city
+                        </h2>
+
+
+                        <div class="local-time">
+
+                            🕐
+
+                            <span id="localTime">
+                                --:--:--
+                            </span>
+
+                        </div>
+
+
+                        <p id="localDate">
+                            --
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        id="weatherIcon"
+                        class="weather-icon">
+
+                        🌍
+
+                    </div>
+
+                </div>
+
+
+                <!-- TEMPERATURE -->
+
+                <div class="temperature-area">
+
+                    <h3 id="temperature">
+                        --°C
+                    </h3>
+
+
+                    <p id="condition">
+                        Weather information will appear here
+                    </p>
+
+                </div>
+
+
+                <!-- WEATHER DETAILS -->
+
+                <div class="weather-details">
+
+
+                    <div class="detail-card">
+
+                        <span>
+                            💧
+                        </span>
+
+                        <p>
+                            Humidity
+                        </p>
+
+                        <strong id="humidity">
+                            --%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <span>
+                            💨
+                        </span>
+
+                        <p>
+                            Wind
+                        </p>
+
+                        <strong id="wind">
+                            -- km/h
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <span>
+                            🌡️
+                        </span>
+
+                        <p>
+                            Feels Like
+                        </p>
+
+                        <strong id="feelsLike">
+                            --°C
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUNRISE / SUNSET -->
+
+                <div class="sun-info">
+
+
+                    <div>
+
+                        <span>
+                            🌅
+                        </span>
+
+                        <p>
+                            Sunrise
+                        </p>
+
+                        <strong id="sunrise">
+                            --:--
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            🌇
+                        </span>
+
+                        <p>
+                            Sunset
+                        </p>
+
+                        <strong id="sunset">
+                            --:--
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FORECAST
+        ========================== -->
+
+        <section
+            id="forecast-section"
+            class="forecast-section">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="small-label">
+                        WEATHER OUTLOOK
+                    </p>
+
+                    <h2>
+                        5-Day Forecast
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="forecast"
+                class="forecast">
+
+                <p>
+                    Search for a city to see the forecast.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ABOUT
+        ========================== -->
+
+        <section
+            id="about"
+            class="about-section">
+
+            <p class="small-label">
+                ABOUT CLIMANOW
+            </p>
+
+
+            <h2>
+                Weather made simple.
+            </h2>
+
+
+            <p>
+                ClimaNow gives you quick access to
+                current weather conditions, local time
+                and upcoming forecasts for locations
+                around the world.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-logo">
+            ☁️ ClimaNow
+        </div>
+
+
+        <p>
+            Weather data provided by Open-Meteo
+        </p>
+
+
+        <p>
+            © 2026 ClimaNow. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>
