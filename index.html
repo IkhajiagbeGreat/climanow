@@ -2,8 +2,13 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <meta
         name="description"
@@ -12,31 +17,252 @@
 
     <title>ClimaNow — Live Weather</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link
+        rel="stylesheet"
+        href="style.css"
+   >
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
 </head>
+
 
 <body>
 
-    <!-- =========================
+
+    <!-- =================================
+         WELCOME SCREEN
+    ================================== -->
+
+    <section
+        id="welcomeScreen"
+        class="welcome-screen"
+    >
+
+        <div class="welcome-glow"></div>
+
+
+        <div class="welcome-content">
+
+
+            <!-- =================================
+                 CLIMANOW TOY MASCOT
+            ================================== -->
+
+            <div class="mascot-area">
+
+
+                <!-- HELLO BUBBLE -->
+
+                <div class="hello-bubble">
+
+                    Hello!
+
+                    <span>👋</span>
+
+                </div>
+
+
+                <!-- CLOUD -->
+
+                <div class="mascot-cloud">
+
+                    <div class="cloud-part cloud-one"></div>
+
+                    <div class="cloud-part cloud-two"></div>
+
+                    <div class="cloud-part cloud-three"></div>
+
+                    <div class="cloud-part cloud-four"></div>
+
+                    <div class="cloud-part cloud-five"></div>
+
+                    <div class="cloud-shadow"></div>
+
+                </div>
+
+
+                <!-- TOY -->
+
+                <div class="toy-character">
+
+
+                    <!-- BODY -->
+
+                    <div class="toy-body">
+
+                        <div class="toy-logo-dot"></div>
+
+                    </div>
+
+
+                    <!-- HEAD -->
+
+                    <div class="toy-head">
+
+                        <div class="toy-face">
+
+                            <span class="toy-eye left"></span>
+
+                            <span class="toy-eye right"></span>
+
+                            <span class="toy-smile"></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LEFT ARM -->
+
+                    <div class="toy-arm toy-arm-left">
+
+                        <div class="toy-hand"></div>
+
+                    </div>
+
+
+                    <!-- WAVING ARM -->
+
+                    <div class="toy-arm toy-arm-right">
+
+                        <div class="toy-hand">
+
+                            <span class="wave-line"></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LEGS -->
+
+                    <div class="toy-leg toy-leg-left"></div>
+
+                    <div class="toy-leg toy-leg-right"></div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 WELCOME TEXT
+            ================================== -->
+
+            <p class="welcome-label">
+
+                WELCOME TO
+
+            </p>
+
+
+            <h1 class="welcome-logo">
+
+                Clima<span>Now</span>
+
+            </h1>
+
+
+            <p class="welcome-tagline">
+
+                Weather information,<br>
+
+                wherever you are.
+
+            </p>
+
+
+            <!-- FEATURES -->
+
+            <div class="welcome-features">
+
+                <span>
+                    🌍 Live Weather
+                </span>
+
+                <span>
+                    🕐 Local Time
+                </span>
+
+                <span>
+                    📅 Forecasts
+                </span>
+
+            </div>
+
+
+            <!-- CHRISTMAS -->
+
+            <div
+                id="welcomeChristmas"
+                class="welcome-christmas"
+            >
+
+                🎄 Merry Christmas from ClimaNow 🎄
+
+            </div>
+
+
+            <!-- ENTER -->
+
+            <button
+                id="enterBtn"
+                class="enter-btn"
+            >
+
+                Enter ClimaNow
+
+                <span>→</span>
+
+            </button>
+
+
+            <p class="welcome-footer">
+
+                Your weather. Your world.
+
+            </p>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
          CHRISTMAS DECORATION
-    ========================== -->
+    ================================== -->
 
-    <div id="christmasLights" class="christmas-lights"></div>
+    <div
+        id="christmasLights"
+        class="christmas-lights"
+    ></div>
 
-    <div id="snowContainer" class="snow-container"></div>
+
+    <div
+        id="snowContainer"
+        class="snow-container"
+    ></div>
 
 
-    <!-- =========================
+
+    <!-- =================================
          NAVBAR
-    ========================== -->
+    ================================== -->
 
     <header class="navbar">
+
 
         <div class="logo">
 
             <span>☁️</span>
 
-            <strong>ClimaNow</strong>
+            <strong>
+                ClimaNow
+            </strong>
 
         </div>
 
@@ -61,28 +287,36 @@
         <button
             id="themeBtn"
             class="theme-btn"
-            aria-label="Toggle theme">
+            aria-label="Toggle theme"
+        >
 
             🌙
 
         </button>
 
+
     </header>
 
 
-    <!-- =========================
-         HERO
-    ========================== -->
+
+    <!-- =================================
+         MAIN
+    ================================== -->
 
     <main>
 
+
+        <!-- =================================
+             HERO
+        ================================== -->
+
         <section class="hero">
 
-            <!-- CHRISTMAS BADGE -->
 
             <div
                 id="seasonBadge"
-                class="season-badge">
+                class="season-badge"
+            >
 
                 🎄 Christmas Season
 
@@ -91,8 +325,11 @@
 
             <div class="hero-content">
 
+
                 <p class="eyebrow">
+
                     LIVE WEATHER INFORMATION
+
                 </p>
 
 
@@ -116,11 +353,10 @@
                 </p>
 
 
-                <!-- CHRISTMAS MESSAGE -->
-
                 <div
                     id="christmasMessage"
-                    class="christmas-message">
+                    class="christmas-message"
+                >
 
                     🎄 Merry Christmas from ClimaNow! 🎅
 
@@ -131,7 +367,9 @@
 
                 <div class="search-container">
 
+
                     <div class="search-box">
+
 
                         <input
                             type="text"
@@ -140,27 +378,30 @@
                             autocomplete="off"
                         >
 
+
                         <button id="searchBtn">
 
                             Search
 
                         </button>
 
+
                     </div>
 
 
                     <div
                         id="suggestions"
-                        class="suggestions">
+                        class="suggestions"
+                    ></div>
 
-                    </div>
 
                 </div>
 
 
                 <button
                     id="locationBtn"
-                    class="location-btn">
+                    class="location-btn"
+                >
 
                     📍 Use My Location
 
@@ -169,33 +410,43 @@
 
                 <p id="message"></p>
 
+
             </div>
 
         </section>
 
 
-        <!-- =========================
+
+        <!-- =================================
              CURRENT WEATHER
-        ========================== -->
+        ================================== -->
 
         <section
             id="weather"
-            class="weather-section">
+            class="weather-section"
+        >
+
 
             <div class="current-weather">
 
 
                 <div class="weather-heading">
 
+
                     <div>
 
+
                         <p class="small-label">
+
                             CURRENT WEATHER
+
                         </p>
 
 
                         <h2 id="cityName">
+
                             Search for a city
+
                         </h2>
 
 
@@ -204,60 +455,67 @@
                             🕐
 
                             <span id="localTime">
+
                                 --:--:--
+
                             </span>
 
                         </div>
 
 
                         <p id="localDate">
+
                             --
+
                         </p>
+
 
                     </div>
 
 
                     <div
                         id="weatherIcon"
-                        class="weather-icon">
+                        class="weather-icon"
+                    >
 
                         🌍
 
                     </div>
 
+
                 </div>
 
 
-                <!-- TEMPERATURE -->
 
                 <div class="temperature-area">
 
+
                     <h3 id="temperature">
+
                         --°C
+
                     </h3>
 
 
                     <p id="condition">
+
                         Weather information will appear here
+
                     </p>
+
 
                 </div>
 
 
-                <!-- WEATHER DETAILS -->
 
                 <div class="weather-details">
 
 
                     <div class="detail-card">
 
-                        <span>
-                            💧
-                        </span>
+                        <span>💧</span>
 
-                        <p>
-                            Humidity
-                        </p>
+                        <p>Humidity</p>
 
                         <strong id="humidity">
                             --%
@@ -268,13 +526,9 @@
 
                     <div class="detail-card">
 
-                        <span>
-                            💨
-                        </span>
+                        <span>💨</span>
 
-                        <p>
-                            Wind
-                        </p>
+                        <p>Wind</p>
 
                         <strong id="wind">
                             -- km/h
@@ -285,13 +539,9 @@
 
                     <div class="detail-card">
 
-                        <span>
-                            🌡️
-                        </span>
+                        <span>🌡️</span>
 
-                        <p>
-                            Feels Like
-                        </p>
+                        <p>Feels Like</p>
 
                         <strong id="feelsLike">
                             --°C
@@ -299,23 +549,19 @@
 
                     </div>
 
+
                 </div>
 
 
-                <!-- SUNRISE / SUNSET -->
 
                 <div class="sun-info">
 
 
                     <div>
 
-                        <span>
-                            🌅
-                        </span>
+                        <span>🌅</span>
 
-                        <p>
-                            Sunrise
-                        </p>
+                        <p>Sunrise</p>
 
                         <strong id="sunrise">
                             --:--
@@ -326,13 +572,9 @@
 
                     <div>
 
-                        <span>
-                            🌇
-                        </span>
+                        <span>🌇</span>
 
-                        <p>
-                            Sunset
-                        </p>
+                        <p>Sunset</p>
 
                         <strong id="sunset">
                             --:--
@@ -340,42 +582,43 @@
 
                     </div>
 
+
                 </div>
+
 
             </div>
 
         </section>
 
 
-        <!-- =========================
+
+        <!-- =================================
              FORECAST
-        ========================== -->
+        ================================== -->
 
         <section
             id="forecast-section"
-            class="forecast-section">
+            class="forecast-section"
+        >
 
 
             <div class="section-heading">
 
-                <div>
+                <p class="small-label">
+                    WEATHER OUTLOOK
+                </p>
 
-                    <p class="small-label">
-                        WEATHER OUTLOOK
-                    </p>
-
-                    <h2>
-                        5-Day Forecast
-                    </h2>
-
-                </div>
+                <h2>
+                    5-Day Forecast
+                </h2>
 
             </div>
 
 
             <div
                 id="forecast"
-                class="forecast">
+                class="forecast"
+            >
 
                 <p>
                     Search for a city to see the forecast.
@@ -383,16 +626,19 @@
 
             </div>
 
+
         </section>
 
 
-        <!-- =========================
+
+        <!-- =================================
              ABOUT
-        ========================== -->
+        ================================== -->
 
         <section
             id="about"
-            class="about-section">
+            class="about-section"
+        >
 
             <p class="small-label">
                 ABOUT CLIMANOW
@@ -405,25 +651,32 @@
 
 
             <p>
+
                 ClimaNow gives you quick access to
                 current weather conditions, local time
                 and upcoming forecasts for locations
                 around the world.
+
             </p>
 
+
         </section>
+
 
     </main>
 
 
-    <!-- =========================
+
+    <!-- =================================
          FOOTER
-    ========================== -->
+    ================================== -->
 
     <footer>
 
         <div class="footer-logo">
+
             ☁️ ClimaNow
+
         </div>
 
 
@@ -439,7 +692,9 @@
     </footer>
 
 
+
     <script src="index.js"></script>
+
 
 </body>
 

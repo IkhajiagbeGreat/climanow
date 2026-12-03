@@ -1,72 +1,192 @@
+// =================================
+// WELCOME SCREEN
+// =================================
+
+const welcomeScreen =
+    document.getElementById(
+        "welcomeScreen"
+    );
+
+
+const enterBtn =
+    document.getElementById(
+        "enterBtn"
+    );
+
+
+// =================================
+// CHECK WELCOME SCREEN
+// =================================
+
+function checkWelcomeScreen() {
+
+    const hasEntered =
+        localStorage.getItem(
+            "climaNowEntered"
+        );
+
+
+    if (hasEntered === "true") {
+
+        welcomeScreen.classList.add(
+            "hidden"
+        );
+
+    }
+
+}
+
+
+checkWelcomeScreen();
+
+
+// =================================
+// ENTER CLIMANOW
+// =================================
+
+enterBtn.addEventListener(
+    "click",
+    function () {
+
+        localStorage.setItem(
+            "climaNowEntered",
+            "true"
+        );
+
+
+        welcomeScreen.classList.add(
+            "hidden"
+        );
+
+    }
+);
+
+
+// =================================
+// ELEMENTS
+// =================================
+
 const cityInput =
-    document.getElementById("cityInput");
+    document.getElementById(
+        "cityInput"
+    );
+
 
 const searchBtn =
-    document.getElementById("searchBtn");
+    document.getElementById(
+        "searchBtn"
+    );
+
 
 const locationBtn =
-    document.getElementById("locationBtn");
+    document.getElementById(
+        "locationBtn"
+    );
+
 
 const themeBtn =
-    document.getElementById("themeBtn");
+    document.getElementById(
+        "themeBtn"
+    );
+
 
 const suggestions =
-    document.getElementById("suggestions");
+    document.getElementById(
+        "suggestions"
+    );
+
 
 const cityName =
-    document.getElementById("cityName");
+    document.getElementById(
+        "cityName"
+    );
+
 
 const weatherIcon =
-    document.getElementById("weatherIcon");
+    document.getElementById(
+        "weatherIcon"
+    );
+
 
 const temperature =
-    document.getElementById("temperature");
+    document.getElementById(
+        "temperature"
+    );
+
 
 const condition =
-    document.getElementById("condition");
+    document.getElementById(
+        "condition"
+    );
+
 
 const humidity =
-    document.getElementById("humidity");
+    document.getElementById(
+        "humidity"
+    );
+
 
 const wind =
-    document.getElementById("wind");
+    document.getElementById(
+        "wind"
+    );
+
 
 const feelsLike =
-    document.getElementById("feelsLike");
+    document.getElementById(
+        "feelsLike"
+    );
+
 
 const sunrise =
-    document.getElementById("sunrise");
+    document.getElementById(
+        "sunrise"
+    );
+
 
 const sunset =
-    document.getElementById("sunset");
+    document.getElementById(
+        "sunset"
+    );
+
 
 const localTime =
-    document.getElementById("localTime");
+    document.getElementById(
+        "localTime"
+    );
+
 
 const localDate =
-    document.getElementById("localDate");
+    document.getElementById(
+        "localDate"
+    );
+
 
 const forecast =
-    document.getElementById("forecast");
+    document.getElementById(
+        "forecast"
+    );
+
 
 const message =
-    document.getElementById("message");
+    document.getElementById(
+        "message"
+    );
 
 
-// =========================
-// SEASONAL EVENT SYSTEM
-// =========================
+// =================================
+// SEASON SYSTEM
+// =================================
 
 function checkSeason() {
 
-    const now = new Date();
-
-    const month = now.getMonth();
-
-    const day = now.getDate();
+    const now =
+        new Date();
 
 
-    // December = Christmas season
+    const month =
+        now.getMonth();
+
 
     if (month === 11) {
 
@@ -81,10 +201,6 @@ function checkSeason() {
 }
 
 
-// =========================
-// ACTIVATE CHRISTMAS
-// =========================
-
 function activateChristmas() {
 
     document.body.classList.add(
@@ -94,26 +210,8 @@ function activateChristmas() {
 
     createChristmasSnow();
 
-
-    const badge =
-        document.getElementById(
-            "seasonBadge"
-        );
-
-
-    if (badge) {
-
-        badge.textContent =
-            "🎄 Christmas Season";
-
-    }
-
 }
 
-
-// =========================
-// DEACTIVATE CHRISTMAS
-// =========================
 
 function deactivateChristmas() {
 
@@ -130,16 +228,17 @@ function deactivateChristmas() {
 
     if (snowContainer) {
 
-        snowContainer.innerHTML = "";
+        snowContainer.innerHTML =
+            "";
 
     }
 
 }
 
 
-// =========================
+// =================================
 // CHRISTMAS SNOW
-// =========================
+// =================================
 
 function createChristmasSnow() {
 
@@ -154,10 +253,12 @@ function createChristmasSnow() {
     }
 
 
-    container.innerHTML = "";
+    container.innerHTML =
+        "";
 
 
-    const snowCount = 45;
+    const snowCount =
+        45;
 
 
     for (
@@ -231,14 +332,8 @@ function createChristmasSnow() {
 }
 
 
-// =========================
-// START SEASON SYSTEM
-// =========================
-
 checkSeason();
 
-
-// Check every hour
 
 setInterval(
     checkSeason,
@@ -246,19 +341,15 @@ setInterval(
 );
 
 
-// =========================
-// SEARCH BUTTON
-// =========================
+// =================================
+// SEARCH
+// =================================
 
 searchBtn.addEventListener(
     "click",
     searchWeather
 );
 
-
-// =========================
-// ENTER KEY
-// =========================
 
 cityInput.addEventListener(
     "keydown",
@@ -274,9 +365,9 @@ cityInput.addEventListener(
 );
 
 
-// =========================
-// CITY SUGGESTIONS
-// =========================
+// =================================
+// SUGGESTIONS
+// =================================
 
 let suggestionTimer;
 
@@ -294,7 +385,9 @@ cityInput.addEventListener(
         );
 
 
-        if (searchText.length < 2) {
+        if (
+            searchText.length < 2
+        ) {
 
             suggestions.innerHTML =
                 "";
@@ -304,6 +397,7 @@ cityInput.addEventListener(
             );
 
             return;
+
         }
 
 
@@ -323,9 +417,9 @@ cityInput.addEventListener(
 );
 
 
-// =========================
-// GET CITY SUGGESTIONS
-// =========================
+// =================================
+// CITY SUGGESTIONS
+// =================================
 
 async function getCitySuggestions(
     searchText
@@ -353,7 +447,9 @@ async function getCitySuggestions(
 
 
         if (!response.ok) {
+
             return;
+
         }
 
 
@@ -375,6 +471,7 @@ async function getCitySuggestions(
             );
 
             return;
+
         }
 
 
@@ -392,7 +489,8 @@ async function getCitySuggestions(
 
 
                 const country =
-                    location.country || "";
+                    location.country ||
+                    "";
 
 
                 const state =
@@ -468,6 +566,7 @@ async function getCitySuggestions(
             "show"
         );
 
+
     } catch (error) {
 
         console.error(
@@ -480,9 +579,9 @@ async function getCitySuggestions(
 }
 
 
-// =========================
+// =================================
 // SEARCH WEATHER
-// =========================
+// =================================
 
 async function searchWeather() {
 
@@ -496,6 +595,7 @@ async function searchWeather() {
             "Please enter a city name.";
 
         return;
+
     }
 
 
@@ -520,7 +620,9 @@ async function searchWeather() {
             "https://geocoding-api.open-meteo.com/v1/search" +
 
             "?name=" +
-            encodeURIComponent(city) +
+            encodeURIComponent(
+                city
+            ) +
 
             "&count=1" +
 
@@ -555,6 +657,7 @@ async function searchWeather() {
                 "City not found.";
 
             return;
+
         }
 
 
@@ -574,6 +677,7 @@ async function searchWeather() {
 
         );
 
+
     } catch (error) {
 
         console.error(error);
@@ -588,9 +692,9 @@ async function searchWeather() {
 }
 
 
-// =========================
+// =================================
 // GET WEATHER
-// =========================
+// =================================
 
 async function getWeather(
     latitude,
@@ -669,8 +773,6 @@ async function getWeather(
         }
 
 
-        // CITY
-
         cityName.textContent =
             name +
             (
@@ -680,14 +782,10 @@ async function getWeather(
             );
 
 
-        // TIME
-
         updateLocalTime(
             data.timezone
         );
 
-
-        // TEMPERATURE
 
         temperature.textContent =
             Math.round(
@@ -696,14 +794,10 @@ async function getWeather(
             "°C";
 
 
-        // HUMIDITY
-
         humidity.textContent =
             data.current.relative_humidity_2m +
             "%";
 
-
-        // WIND
 
         wind.textContent =
             Math.round(
@@ -712,16 +806,12 @@ async function getWeather(
             " km/h";
 
 
-        // FEELS LIKE
-
         feelsLike.textContent =
             Math.round(
                 data.current.apparent_temperature
             ) +
             "°C";
 
-
-        // WEATHER
 
         const weather =
             getWeatherCondition(
@@ -737,23 +827,17 @@ async function getWeather(
             weather.text;
 
 
-        // SUNRISE
-
         sunrise.textContent =
             formatWeatherTime(
                 data.daily.sunrise[0]
             );
 
 
-        // SUNSET
-
         sunset.textContent =
             formatWeatherTime(
                 data.daily.sunset[0]
             );
 
-
-        // FORECAST
 
         createForecast(
             data.daily
@@ -762,6 +846,7 @@ async function getWeather(
 
         message.textContent =
             "Weather updated successfully.";
+
 
     } catch (error) {
 
@@ -777,9 +862,9 @@ async function getWeather(
 }
 
 
-// =========================
+// =================================
 // LOCAL TIME
-// =========================
+// =================================
 
 function updateLocalTime(
     timezone
@@ -870,9 +955,9 @@ function updateLocalTime(
 }
 
 
-// =========================
+// =================================
 // FORECAST
-// =========================
+// =================================
 
 function createForecast(
     daily
@@ -973,9 +1058,9 @@ function createForecast(
 }
 
 
-// =========================
+// =================================
 // WEATHER TIME
-// =========================
+// =================================
 
 function formatWeatherTime(
     time
@@ -989,13 +1074,14 @@ function formatWeatherTime(
 }
 
 
-// =========================
+// =================================
 // WEATHER CONDITIONS
-// =========================
+// =================================
 
 function getWeatherCondition(
     code
 ) {
+
 
     if (code === 0) {
 
@@ -1117,24 +1203,23 @@ function getWeatherCondition(
 
     return {
 
-        text:
-            "Unknown Weather",
+        text: "Unknown Weather",
 
-        icon:
-            "🌍"
+        icon: "🌍"
 
     };
 
 }
 
 
-// =========================
+// =================================
 // MY LOCATION
-// =========================
+// =================================
 
 locationBtn.addEventListener(
     "click",
     function () {
+
 
         if (!navigator.geolocation) {
 
@@ -1142,6 +1227,7 @@ locationBtn.addEventListener(
                 "Your browser does not support location.";
 
             return;
+
         }
 
 
@@ -1152,6 +1238,7 @@ locationBtn.addEventListener(
         navigator.geolocation.getCurrentPosition(
 
             function (position) {
+
 
                 const latitude =
                     position.coords.latitude;
@@ -1189,13 +1276,14 @@ locationBtn.addEventListener(
 );
 
 
-// =========================
+// =================================
 // DARK / LIGHT MODE
-// =========================
+// =================================
 
 themeBtn.addEventListener(
     "click",
     function () {
+
 
         document.body.classList.toggle(
             "light-mode"
