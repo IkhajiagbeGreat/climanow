@@ -501,6 +501,9 @@ function renderCurrentWeather() {
     els.condition.textContent = description;
     els.sunrise.textContent = formatClockTime(currentWeatherData.daily.sunrise?.[0]);
     els.sunset.textContent = formatClockTime(currentWeatherData.daily.sunset?.[0]);
+    if (window.updateClimaNowCompanion) {
+        window.updateClimaNowCompanion(current.weather_code, current.temperature_2m, description, current.wind_speed_10m);
+    }
 }
 
 function renderHourlyForecast() {
