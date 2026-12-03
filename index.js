@@ -1,1310 +1,767 @@
-// =================================
-// WELCOME SCREEN
-// =================================
+/* =========================================================
+   CLIMANOW — WEATHER APP
+   Uses Open-Meteo geocoding and forecast APIs.
+   No API key is required.
+========================================================= */
 
-const welcomeScreen =
-    document.getElementById(
-        "welcomeScreen"
-    );
+"use strict";
 
+const $ = (id) => document.getElementById(id);
 
-const enterBtn =
-    document.getElementById(
-        "enterBtn"
-    );
+const els = {
+    welcomeScreen: $("welcomeScreen"),
+    enterBtn: $("enterBtn"),
+    cityInput: $("cityInput"),
+    searchBtn: $("searchBtn"),
+    locationBtn: $("locationBtn"),
+    saveCityBtn: $("saveCityBtn"),
+    themeBtn: $("themeBtn"),
+    unitBtn: $("unitBtn"),
+    suggestions: $("suggestions"),
+    cityName: $("cityName"),
+    weatherIcon: $("weatherIcon"),
+    temperature: $("temperature"),
+    condition: $("condition"),
+    humidity: $("humidity"),
+    wind: $("wind"),
+    feelsLike: $("feelsLike"),
+    sunrise: $("sunrise"),
+    sunset: $("sunset"),
+    localTime: $("localTime"),
+    localDate: $("localDate"),
+    forecast: $("forecast"),
+    hourly: $("hourly"),
+    favorites: $("favorites"),
+    message: $("message"),
+    weatherSection: $("weather")
+};
 
+const STORAGE_KEYS = {
+    entered: "climaNowEntered",
+    unit: "climaNowUnit",
+    theme: "climaNowTheme",
+    favorites: "climaNowFavorites"
+};
 
-// =================================
-// CHECK WELCOME SCREEN
-// =================================
+const API = {
+    geocoding: "https://geocoding-api.open-meteo.com/v1/search",
+    reverse: "https://geocoding-api.open-meteo.com/v1/reverse",
+    forecast: "https://api.open-meteo.com/v1/forecast"
+};
 
-function checkWelcomeScreen() {
+let selectedUnit = safeStorageGet(STORAGE_KEYS.unit) === "F" ? "F" : "C";
+let currentWeatherData = null;
+let currentLocation = null;
+let clockInterval = null;
+let suggestionTimer = null;
+let suggestionRequest = 0;
+let activeSuggestionIndex = -1;
 
-    const hasEntered =
-        localStorage.getItem(
-            "climaNowEntered"
-        );
+/* ------------------------- Safe storage ------------------------- */
 
-
-    if (hasEntered === "true") {
-
-        welcomeScreen.classList.add(
-            "hidden"
-        );
-
+function safeStorageGet(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch {
+        return null;
     }
-
 }
 
-
-checkWelcomeScreen();
-
-
-// =================================
-// ENTER CLIMANOW
-// =================================
-
-enterBtn.addEventListener(
-    "click",
-    function () {
-
-        localStorage.setItem(
-            "climaNowEntered",
-            "true"
-        );
-
-
-        welcomeScreen.classList.add(
-            "hidden"
-        );
-
+function safeStorageSet(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch (error) {
+        console.warn("Browser storage is unavailable:", error);
     }
-);
-
-
-// =================================
-// ELEMENTS
-// =================================
-
-const cityInput =
-    document.getElementById(
-        "cityInput"
-    );
-
-
-const searchBtn =
-    document.getElementById(
-        "searchBtn"
-    );
-
-
-const locationBtn =
-    document.getElementById(
-        "locationBtn"
-    );
-
-
-const themeBtn =
-    document.getElementById(
-        "themeBtn"
-    );
-
-
-const suggestions =
-    document.getElementById(
-        "suggestions"
-    );
-
-
-const cityName =
-    document.getElementById(
-        "cityName"
-    );
-
-
-const weatherIcon =
-    document.getElementById(
-        "weatherIcon"
-    );
-
-
-const temperature =
-    document.getElementById(
-        "temperature"
-    );
-
-
-const condition =
-    document.getElementById(
-        "condition"
-    );
-
-
-const humidity =
-    document.getElementById(
-        "humidity"
-    );
-
-
-const wind =
-    document.getElementById(
-        "wind"
-    );
-
-
-const feelsLike =
-    document.getElementById(
-        "feelsLike"
-    );
-
-
-const sunrise =
-    document.getElementById(
-        "sunrise"
-    );
-
-
-const sunset =
-    document.getElementById(
-        "sunset"
-    );
-
-
-const localTime =
-    document.getElementById(
-        "localTime"
-    );
-
-
-const localDate =
-    document.getElementById(
-        "localDate"
-    );
-
-
-const forecast =
-    document.getElementById(
-        "forecast"
-    );
-
-
-const message =
-    document.getElementById(
-        "message"
-    );
-
-
-// =================================
-// SEASON SYSTEM
-// =================================
-
-function checkSeason() {
-
-    const now =
-        new Date();
-
-
-    const month =
-        now.getMonth();
-
-
-    if (month === 11) {
-
-        activateChristmas();
-
-    } else {
-
-        deactivateChristmas();
-
-    }
-
 }
 
-
-function activateChristmas() {
-
-    document.body.classList.add(
-        "christmas-mode"
-    );
-
-
-    createChristmasSnow();
-
+function getFavorites() {
+    try {
+        const saved = JSON.parse(safeStorageGet(STORAGE_KEYS.favorites) || "[]");
+        return Array.isArray(saved) ? saved.filter(isValidFavorite) : [];
+    } catch {
+        return [];
+    }
 }
 
-
-function deactivateChristmas() {
-
-    document.body.classList.remove(
-        "christmas-mode"
-    );
-
-
-    const snowContainer =
-        document.getElementById(
-            "snowContainer"
-        );
-
-
-    if (snowContainer) {
-
-        snowContainer.innerHTML =
-            "";
-
-    }
-
+function isValidFavorite(city) {
+    return city &&
+        typeof city.name === "string" &&
+        Number.isFinite(Number(city.latitude)) &&
+        Number.isFinite(Number(city.longitude));
 }
 
-
-// =================================
-// CHRISTMAS SNOW
-// =================================
-
-function createChristmasSnow() {
-
-    const container =
-        document.getElementById(
-            "snowContainer"
-        );
-
-
-    if (!container) {
-        return;
-    }
-
-
-    container.innerHTML =
-        "";
-
-
-    const snowCount =
-        45;
-
-
-    for (
-        let i = 0;
-        i < snowCount;
-        i++
-    ) {
-
-        const snow =
-            document.createElement(
-                "span"
-            );
-
-
-        snow.className =
-            "snowflake";
-
-
-        snow.textContent =
-            "❄";
-
-
-        const size =
-            Math.random() * 12 + 7;
-
-
-        const left =
-            Math.random() * 100;
-
-
-        const duration =
-            Math.random() * 8 + 7;
-
-
-        const delay =
-            Math.random() * 10;
-
-
-        const drift =
-            Math.random() * 160 - 80;
-
-
-        snow.style.left =
-            left + "%";
-
-
-        snow.style.fontSize =
-            size + "px";
-
-
-        snow.style.animationDuration =
-            duration + "s";
-
-
-        snow.style.animationDelay =
-            "-" + delay + "s";
-
-
-        snow.style.setProperty(
-            "--drift",
-            drift + "px"
-        );
-
-
-        container.appendChild(
-            snow
-        );
-
-    }
-
+function saveFavorites(list) {
+    safeStorageSet(STORAGE_KEYS.favorites, JSON.stringify(list));
 }
 
+/* ------------------------- Welcome screen ------------------------- */
 
-checkSeason();
+function setupWelcomeScreen() {
+    if (!els.welcomeScreen || !els.enterBtn) return;
 
+    if (safeStorageGet(STORAGE_KEYS.entered) === "true") {
+        els.welcomeScreen.classList.add("hidden");
+    }
 
-setInterval(
-    checkSeason,
-    60 * 60 * 1000
-);
+    els.enterBtn.addEventListener("click", () => {
+        safeStorageSet(STORAGE_KEYS.entered, "true");
+        els.welcomeScreen.classList.add("hidden");
+    });
+}
 
+/* ------------------------- Theme and units ------------------------- */
 
-// =================================
-// SEARCH
-// =================================
+function setupSettings() {
+    const savedTheme = safeStorageGet(STORAGE_KEYS.theme);
+    const isLight = savedTheme === "light";
 
-searchBtn.addEventListener(
-    "click",
-    searchWeather
-);
+    document.body.classList.toggle("light-mode", isLight);
 
+    if (els.themeBtn) {
+        els.themeBtn.textContent = isLight ? "🌙" : "☀️";
+        els.themeBtn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
 
-cityInput.addEventListener(
-    "keydown",
-    function (event) {
+        els.themeBtn.addEventListener("click", () => {
+            const nextLight = !document.body.classList.contains("light-mode");
+            document.body.classList.toggle("light-mode", nextLight);
+            safeStorageSet(STORAGE_KEYS.theme, nextLight ? "light" : "dark");
+            els.themeBtn.textContent = nextLight ? "🌙" : "☀️";
+            els.themeBtn.setAttribute("aria-label", nextLight ? "Switch to dark theme" : "Switch to light theme");
+        });
+    }
+
+    updateUnitButton();
+
+    if (els.unitBtn) {
+        els.unitBtn.addEventListener("click", () => {
+            selectedUnit = selectedUnit === "C" ? "F" : "C";
+            safeStorageSet(STORAGE_KEYS.unit, selectedUnit);
+            updateUnitButton();
+
+            if (currentWeatherData) {
+                renderCurrentWeather();
+                renderHourlyForecast();
+                renderDailyForecast();
+            }
+        });
+    }
+}
+
+function updateUnitButton() {
+    if (!els.unitBtn) return;
+    els.unitBtn.textContent = `°${selectedUnit}`;
+    els.unitBtn.setAttribute("aria-label", `Temperature unit: Celsius/Fahrenheit. Current unit ${selectedUnit}`);
+}
+
+function formatTemperature(value) {
+    if (!Number.isFinite(Number(value))) return "--°";
+    const celsius = Number(value);
+    const output = selectedUnit === "F" ? (celsius * 9 / 5) + 32 : celsius;
+    return `${Math.round(output)}°${selectedUnit}`;
+}
+
+/* ------------------------- Seasonal decoration ------------------------- */
+
+function setupSeasonalTheme() {
+    const isDecember = new Date().getMonth() === 11;
+    document.body.classList.toggle("christmas-mode", isDecember);
+
+    const container = $("snowContainer");
+    if (!container) return;
+
+    container.replaceChildren();
+
+    if (!isDecember || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < 34; i += 1) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+        flake.setAttribute("aria-hidden", "true");
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = `${7 + Math.random() * 12}px`;
+        flake.style.animationDuration = `${9 + Math.random() * 9}s`;
+        flake.style.animationDelay = `${-Math.random() * 12}s`;
+        flake.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+        fragment.appendChild(flake);
+    }
+
+    container.appendChild(fragment);
+}
+
+/* ------------------------- Helpers ------------------------- */
+
+function setMessage(text, type = "info") {
+    if (!els.message) return;
+    els.message.textContent = text;
+    els.message.dataset.state = type;
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function weatherDescription(code) {
+    const codeMap = {
+        0: ["Clear sky", "☀️"],
+        1: ["Mainly clear", "🌤️"],
+        2: ["Partly cloudy", "⛅"],
+        3: ["Overcast", "☁️"],
+        45: ["Fog", "🌫️"],
+        48: ["Depositing rime fog", "🌫️"],
+        51: ["Light drizzle", "🌦️"],
+        53: ["Drizzle", "🌦️"],
+        55: ["Dense drizzle", "🌧️"],
+        56: ["Freezing drizzle", "🌧️"],
+        57: ["Heavy freezing drizzle", "🌧️"],
+        61: ["Light rain", "🌦️"],
+        63: ["Rain", "🌧️"],
+        65: ["Heavy rain", "🌧️"],
+        66: ["Freezing rain", "🌧️"],
+        67: ["Heavy freezing rain", "🌧️"],
+        71: ["Light snow", "🌨️"],
+        73: ["Snow", "❄️"],
+        75: ["Heavy snow", "❄️"],
+        77: ["Snow grains", "❄️"],
+        80: ["Rain showers", "🌦️"],
+        81: ["Rain showers", "🌧️"],
+        82: ["Violent rain showers", "⛈️"],
+        85: ["Snow showers", "🌨️"],
+        86: ["Heavy snow showers", "❄️"],
+        95: ["Thunderstorm", "⛈️"],
+        96: ["Thunderstorm with hail", "⛈️"],
+        99: ["Severe thunderstorm with hail", "⛈️"]
+    };
+    return codeMap[Number(code)] || ["Weather unavailable", "🌍"];
+}
+
+function formatApiTime(isoTime, includeMinutes = true) {
+    if (!isoTime) return "--:--";
+    const clock = String(isoTime).split("T")[1] || "";
+    const [hours, minutes = "00"] = clock.split(":");
+    if (!/^\d{2}$/.test(hours)) return "--:--";
+
+    // Open-Meteo returns local wall-clock times without a timezone offset.
+    // Use UTC only as a neutral container so the browser timezone cannot shift them.
+    const neutralDate = new Date(Date.UTC(2020, 0, 1, Number(hours), Number(minutes)));
+    return new Intl.DateTimeFormat(undefined, {
+        timeZone: "UTC",
+        hour: "numeric",
+        ...(includeMinutes ? { minute: "2-digit" } : {})
+    }).format(neutralDate);
+}
+
+function formatClockTime(isoTime) {
+    return formatApiTime(isoTime, true);
+}
+
+function formatHour(isoTime) {
+    return formatApiTime(isoTime, false);
+}
+
+function formatWeekday(dateString) {
+    const [year, month, day] = dateString.split("-").map(Number);
+    const neutralDate = new Date(Date.UTC(year, month - 1, day, 12));
+    return new Intl.DateTimeFormat(undefined, {
+        timeZone: "UTC",
+        weekday: "short"
+    }).format(neutralDate);
+}
+
+async function fetchJson(url) {
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error(`Weather service returned ${response.status}.`);
+    return response.json();
+}
+
+/* ------------------------- Search and suggestions ------------------------- */
+
+function setupSearch() {
+    if (!els.searchBtn || !els.cityInput) return;
+
+    els.searchBtn.addEventListener("click", searchCity);
+
+    els.cityInput.addEventListener("keydown", (event) => {
+        const items = [...(els.suggestions?.querySelectorAll(".suggestion-item") || [])];
 
         if (event.key === "Enter") {
-
-            searchWeather();
-
-        }
-
-    }
-);
-
-
-// =================================
-// SUGGESTIONS
-// =================================
-
-let suggestionTimer;
-
-
-cityInput.addEventListener(
-    "input",
-    function () {
-
-        const searchText =
-            cityInput.value.trim();
-
-
-        clearTimeout(
-            suggestionTimer
-        );
-
-
-        if (
-            searchText.length < 2
-        ) {
-
-            suggestions.innerHTML =
-                "";
-
-            suggestions.classList.remove(
-                "show"
-            );
-
-            return;
-
-        }
-
-
-        suggestionTimer =
-            setTimeout(
-                function () {
-
-                    getCitySuggestions(
-                        searchText
-                    );
-
-                },
-                400
-            );
-
-    }
-);
-
-
-// =================================
-// CITY SUGGESTIONS
-// =================================
-
-async function getCitySuggestions(
-    searchText
-) {
-
-    try {
-
-        const url =
-            "https://geocoding-api.open-meteo.com/v1/search" +
-
-            "?name=" +
-            encodeURIComponent(
-                searchText
-            ) +
-
-            "&count=5" +
-
-            "&language=en" +
-
-            "&format=json";
-
-
-        const response =
-            await fetch(url);
-
-
-        if (!response.ok) {
-
-            return;
-
-        }
-
-
-        const data =
-            await response.json();
-
-
-        suggestions.innerHTML =
-            "";
-
-
-        if (
-            !data.results ||
-            data.results.length === 0
-        ) {
-
-            suggestions.classList.remove(
-                "show"
-            );
-
-            return;
-
-        }
-
-
-        data.results.forEach(
-            function (location) {
-
-                const item =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                item.className =
-                    "suggestion-item";
-
-
-                const country =
-                    location.country ||
-                    "";
-
-
-                const state =
-                    location.admin1
-                        ? ", " +
-                          location.admin1
-                        : "";
-
-
-                item.innerHTML = `
-
-                    <span class="suggestion-icon">
-                        📍
-                    </span>
-
-                    <div>
-
-                        <strong>
-                            ${location.name}
-                        </strong>
-
-                        <small>
-                            ${state}${country ? ", " + country : ""}
-                        </small>
-
-                    </div>
-
-                `;
-
-
-                item.addEventListener(
-                    "click",
-                    function () {
-
-                        cityInput.value =
-                            location.name;
-
-
-                        suggestions.innerHTML =
-                            "";
-
-
-                        suggestions.classList.remove(
-                            "show"
-                        );
-
-
-                        getWeather(
-
-                            location.latitude,
-
-                            location.longitude,
-
-                            location.name,
-
-                            location.country
-
-                        );
-
-                    }
-                );
-
-
-                suggestions.appendChild(
-                    item
-                );
-
+            event.preventDefault();
+            if (activeSuggestionIndex >= 0 && items[activeSuggestionIndex]) {
+                items[activeSuggestionIndex].click();
+            } else {
+                searchCity();
             }
-        );
-
-
-        suggestions.classList.add(
-            "show"
-        );
-
-
-    } catch (error) {
-
-        console.error(
-            "Suggestion error:",
-            error
-        );
-
-    }
-
-}
-
-
-// =================================
-// SEARCH WEATHER
-// =================================
-
-async function searchWeather() {
-
-    const city =
-        cityInput.value.trim();
-
-
-    if (city === "") {
-
-        message.textContent =
-            "Please enter a city name.";
-
-        return;
-
-    }
-
-
-    suggestions.innerHTML =
-        "";
-
-
-    suggestions.classList.remove(
-        "show"
-    );
-
-
-    message.textContent =
-        "Searching for " +
-        city +
-        "...";
-
-
-    try {
-
-        const url =
-            "https://geocoding-api.open-meteo.com/v1/search" +
-
-            "?name=" +
-            encodeURIComponent(
-                city
-            ) +
-
-            "&count=1" +
-
-            "&language=en" +
-
-            "&format=json";
-
-
-        const response =
-            await fetch(url);
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                "Could not connect to the location service."
-            );
-
+        } else if (event.key === "ArrowDown" && items.length) {
+            event.preventDefault();
+            activeSuggestionIndex = Math.min(activeSuggestionIndex + 1, items.length - 1);
+            updateActiveSuggestion(items);
+        } else if (event.key === "ArrowUp" && items.length) {
+            event.preventDefault();
+            activeSuggestionIndex = Math.max(activeSuggestionIndex - 1, 0);
+            updateActiveSuggestion(items);
+        } else if (event.key === "Escape") {
+            hideSuggestions();
         }
+    });
 
+    els.cityInput.addEventListener("input", () => {
+        clearTimeout(suggestionTimer);
+        const query = els.cityInput.value.trim();
 
-        const data =
-            await response.json();
-
-
-        if (
-            !data.results ||
-            data.results.length === 0
-        ) {
-
-            message.textContent =
-                "City not found.";
-
+        if (query.length < 2) {
+            hideSuggestions();
             return;
-
         }
 
+        suggestionTimer = setTimeout(() => loadSuggestions(query), 300);
+    });
 
-        const location =
-            data.results[0];
-
-
-        await getWeather(
-
-            location.latitude,
-
-            location.longitude,
-
-            location.name,
-
-            location.country
-
-        );
-
-
-    } catch (error) {
-
-        console.error(error);
-
-
-        message.textContent =
-            "Error: " +
-            error.message;
-
-    }
-
+    document.addEventListener("click", (event) => {
+        if (!event.target.closest(".search-container")) hideSuggestions();
+    });
 }
 
+function updateActiveSuggestion(items) {
+    items.forEach((item, index) => {
+        const active = index === activeSuggestionIndex;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+    });
+}
 
-// =================================
-// GET WEATHER
-// =================================
+function hideSuggestions() {
+    if (!els.suggestions) return;
+    els.suggestions.innerHTML = "";
+    els.suggestions.classList.remove("show");
+    activeSuggestionIndex = -1;
+}
 
-async function getWeather(
-    latitude,
-    longitude,
-    name,
-    country
-) {
-
-    message.textContent =
-        "Getting weather information...";
-
+async function loadSuggestions(query) {
+    const requestId = ++suggestionRequest;
 
     try {
+        const url = `${API.geocoding}?name=${encodeURIComponent(query)}&count=6&language=en&format=json`;
+        const data = await fetchJson(url);
+        if (requestId !== suggestionRequest) return;
 
-        const url =
-            "https://api.open-meteo.com/v1/forecast" +
-
-            "?latitude=" +
-            latitude +
-
-            "&longitude=" +
-            longitude +
-
-            "&current=" +
-
-            "temperature_2m," +
-
-            "relative_humidity_2m," +
-
-            "apparent_temperature," +
-
-            "weather_code," +
-
-            "wind_speed_10m" +
-
-            "&daily=" +
-
-            "weather_code," +
-
-            "temperature_2m_max," +
-
-            "temperature_2m_min," +
-
-            "sunrise," +
-
-            "sunset" +
-
-            "&timezone=auto" +
-
-            "&forecast_days=5";
-
-
-        const response =
-            await fetch(url);
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                "Weather service could not be reached."
-            );
-
+        const results = data.results || [];
+        if (!results.length) {
+            hideSuggestions();
+            return;
         }
 
+        els.suggestions.innerHTML = "";
+        activeSuggestionIndex = -1;
 
-        const data =
-            await response.json();
+        results.forEach((place) => {
+            const item = document.createElement("div");
+            item.className = "suggestion-item";
+            item.setAttribute("role", "option");
+            item.setAttribute("aria-selected", "false");
 
+            const detail = [place.admin1, place.country].filter(Boolean).join(", ");
+            item.innerHTML = `
+                <span class="suggestion-icon" aria-hidden="true">📍</span>
+                <div>
+                    <strong>${escapeHtml(place.name)}</strong>
+                    <small>${escapeHtml(detail)}</small>
+                </div>
+            `;
 
-        if (!data.current) {
+            item.addEventListener("click", () => {
+                els.cityInput.value = place.name;
+                hideSuggestions();
+                loadWeather(place.latitude, place.longitude, place.name, place.country || "");
+            });
 
-            throw new Error(
-                "Weather data was not returned."
-            );
+            els.suggestions.appendChild(item);
+        });
 
-        }
-
-
-        cityName.textContent =
-            name +
-            (
-                country
-                    ? ", " + country
-                    : ""
-            );
-
-
-        updateLocalTime(
-            data.timezone
-        );
-
-
-        temperature.textContent =
-            Math.round(
-                data.current.temperature_2m
-            ) +
-            "°C";
-
-
-        humidity.textContent =
-            data.current.relative_humidity_2m +
-            "%";
-
-
-        wind.textContent =
-            Math.round(
-                data.current.wind_speed_10m
-            ) +
-            " km/h";
-
-
-        feelsLike.textContent =
-            Math.round(
-                data.current.apparent_temperature
-            ) +
-            "°C";
-
-
-        const weather =
-            getWeatherCondition(
-                data.current.weather_code
-            );
-
-
-        weatherIcon.textContent =
-            weather.icon;
-
-
-        condition.textContent =
-            weather.text;
-
-
-        sunrise.textContent =
-            formatWeatherTime(
-                data.daily.sunrise[0]
-            );
-
-
-        sunset.textContent =
-            formatWeatherTime(
-                data.daily.sunset[0]
-            );
-
-
-        createForecast(
-            data.daily
-        );
-
-
-        message.textContent =
-            "Weather updated successfully.";
-
-
+        els.suggestions.classList.add("show");
     } catch (error) {
+        console.warn("City suggestions could not be loaded:", error);
+    }
+}
 
+async function searchCity() {
+    const query = els.cityInput.value.trim();
+
+    if (!query) {
+        setMessage("Enter a city name to search.", "error");
+        els.cityInput.focus();
+        return;
+    }
+
+    hideSuggestions();
+    setMessage(`Searching for ${query}…`);
+
+    try {
+        const url = `${API.geocoding}?name=${encodeURIComponent(query)}&count=1&language=en&format=json`;
+        const data = await fetchJson(url);
+
+        if (!data.results?.length) {
+            setMessage(`We couldn't find "${query}". Check the spelling or try a nearby city.`, "error");
+            return;
+        }
+
+        const place = data.results[0];
+        await loadWeather(place.latitude, place.longitude, place.name, place.country || "");
+    } catch (error) {
         console.error(error);
-
-
-        message.textContent =
-            "Error: " +
-            error.message;
-
+        setMessage("The location search is temporarily unavailable. Please try again.", "error");
     }
-
 }
 
+/* ------------------------- Weather data ------------------------- */
 
-// =================================
-// LOCAL TIME
-// =================================
+async function loadWeather(latitude, longitude, name, country = "") {
+    setMessage(`Loading weather for ${name}…`);
 
-function updateLocalTime(
-    timezone
-) {
+    const params = new URLSearchParams({
+        latitude: String(latitude),
+        longitude: String(longitude),
+        current: [
+            "temperature_2m",
+            "relative_humidity_2m",
+            "apparent_temperature",
+            "weather_code",
+            "wind_speed_10m"
+        ].join(","),
+        hourly: [
+            "temperature_2m",
+            "relative_humidity_2m",
+            "weather_code",
+            "precipitation_probability"
+        ].join(","),
+        daily: [
+            "weather_code",
+            "temperature_2m_max",
+            "temperature_2m_min",
+            "sunrise",
+            "sunset",
+            "precipitation_probability_max"
+        ].join(","),
+        timezone: "auto",
+        forecast_days: "7"
+    });
 
-    function update() {
+    try {
+        const data = await fetchJson(`${API.forecast}?${params.toString()}`);
 
-        const now =
-            new Date();
+        if (!data.current || !data.daily || !data.hourly) {
+            throw new Error("The weather service returned incomplete data.");
+        }
 
+        currentWeatherData = data;
+        currentLocation = {
+            latitude: Number(latitude),
+            longitude: Number(longitude),
+            name: String(name),
+            country: String(country || "")
+        };
 
-        const time =
-            new Intl.DateTimeFormat(
-                "en-US",
-                {
+        els.cityName.textContent = [name, country].filter(Boolean).join(", ");
+        renderCurrentWeather();
+        renderHourlyForecast();
+        renderDailyForecast();
+        updateSaveButton();
+        startLocationClock(data.timezone);
 
-                    timeZone:
-                        timezone,
+        setMessage(`Weather updated for ${name}.`, "success");
 
-                    hour:
-                        "2-digit",
-
-                    minute:
-                        "2-digit",
-
-                    second:
-                        "2-digit",
-
-                    hour12:
-                        true
-
-                }
-            ).format(now);
-
-
-        const date =
-            new Intl.DateTimeFormat(
-                "en-US",
-                {
-
-                    timeZone:
-                        timezone,
-
-                    weekday:
-                        "long",
-
-                    year:
-                        "numeric",
-
-                    month:
-                        "long",
-
-                    day:
-                        "numeric"
-
-                }
-            ).format(now);
-
-
-        localTime.textContent =
-            time;
-
-
-        localDate.textContent =
-            date;
-
+        if (els.weatherSection) {
+            els.weatherSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    } catch (error) {
+        console.error(error);
+        setMessage("We couldn't load weather right now. Please check your connection and try again.", "error");
     }
-
-
-    update();
-
-
-    if (window.weatherClock) {
-
-        clearInterval(
-            window.weatherClock
-        );
-
-    }
-
-
-    window.weatherClock =
-        setInterval(
-            update,
-            1000
-        );
-
 }
 
+function renderCurrentWeather() {
+    if (!currentWeatherData) return;
 
-// =================================
-// FORECAST
-// =================================
+    const current = currentWeatherData.current;
+    const [description, icon] = weatherDescription(current.weather_code);
 
-function createForecast(
-    daily
-) {
+    els.temperature.textContent = formatTemperature(current.temperature_2m);
+    els.humidity.textContent = `${current.relative_humidity_2m ?? "--"}%`;
+    els.wind.textContent = `${Math.round(current.wind_speed_10m ?? 0)} km/h`;
+    els.feelsLike.textContent = formatTemperature(current.apparent_temperature);
+    els.weatherIcon.textContent = icon;
+    els.condition.textContent = description;
+    els.sunrise.textContent = formatClockTime(currentWeatherData.daily.sunrise?.[0]);
+    els.sunset.textContent = formatClockTime(currentWeatherData.daily.sunset?.[0]);
+}
 
-    forecast.innerHTML =
-        "";
+function renderHourlyForecast() {
+    if (!els.hourly || !currentWeatherData?.hourly) return;
 
+    const data = currentWeatherData.hourly;
+    const timezone = currentWeatherData.timezone;
+    const currentTime = currentWeatherData.current.time;
+    let startIndex = data.time.indexOf(currentTime);
 
-    for (
-        let i = 0;
-        i < 5;
-        i++
-    ) {
+    if (startIndex < 0) {
+        startIndex = data.time.findIndex((time) => time >= currentTime);
+        if (startIndex < 0) startIndex = 0;
+    }
 
-        const weather =
-            getWeatherCondition(
-                daily.weather_code[i]
-            );
+    const fragment = document.createDocumentFragment();
+    els.hourly.replaceChildren();
 
+    const end = Math.min(startIndex + 24, data.time.length);
 
-        const dateParts =
-            daily.time[i].split("-");
+    for (let i = startIndex; i < end; i += 1) {
+        const [description, icon] = weatherDescription(data.weather_code[i]);
+        const rain = data.precipitation_probability?.[i];
 
-
-        const forecastDate =
-            new Date(
-
-                Number(
-                    dateParts[0]
-                ),
-
-                Number(
-                    dateParts[1]
-                ) - 1,
-
-                Number(
-                    dateParts[2]
-                )
-
-            );
-
-
-        const day =
-            forecastDate.toLocaleDateString(
-                "en-US",
-                {
-                    weekday: "short"
-                }
-            );
-
-
-        const card =
-            document.createElement(
-                "div"
-            );
-
-
-        card.className =
-            "forecast-card";
-
-
+        const card = document.createElement("article");
+        card.className = "hourly-card";
         card.innerHTML = `
-
-            <h3>
-                ${day}
-            </h3>
-
-            <div class="forecast-icon">
-                ${weather.icon}
-            </div>
-
-            <p>
-                ${weather.text}
-            </p>
-
-            <strong>
-                ${Math.round(
-                    daily.temperature_2m_max[i]
-                )}°C
-            </strong>
-
-            <span>
-                ${Math.round(
-                    daily.temperature_2m_min[i]
-                )}°C
-            </span>
-
+            <span class="hour-time">${escapeHtml(formatHour(data.time[i]))}</span>
+            <div class="hour-icon" aria-hidden="true">${icon}</div>
+            <strong>${formatTemperature(data.temperature_2m[i])}</strong>
+            <small>${escapeHtml(description)}</small>
+            <small>💧 ${rain == null ? "—" : `${rain}%`}</small>
         `;
-
-
-        forecast.appendChild(
-            card
-        );
-
+        card.title = `${description}${rain == null ? "" : `, ${rain}% precipitation chance`}`;
+        fragment.appendChild(card);
     }
 
+    els.hourly.appendChild(fragment);
 }
 
+function renderDailyForecast() {
+    if (!els.forecast || !currentWeatherData?.daily) return;
 
-// =================================
-// WEATHER TIME
-// =================================
+    const data = currentWeatherData.daily;
+    const timezone = currentWeatherData.timezone;
+    const fragment = document.createDocumentFragment();
+    els.forecast.replaceChildren();
 
-function formatWeatherTime(
-    time
-) {
+    for (let i = 0; i < Math.min(7, data.time.length); i += 1) {
+        const [description, icon] = weatherDescription(data.weather_code[i]);
+        const rain = data.precipitation_probability_max?.[i];
 
-    return time.substring(
-        11,
-        16
-    );
+        const card = document.createElement("article");
+        card.className = "forecast-card";
+        card.innerHTML = `
+            <h3>${escapeHtml(i === 0 ? "Today" : formatWeekday(data.time[i]))}</h3>
+            <div class="forecast-icon" aria-hidden="true">${icon}</div>
+            <p>${escapeHtml(description)}</p>
+            <strong>${formatTemperature(data.temperature_2m_max[i])}</strong>
+            <span>${formatTemperature(data.temperature_2m_min[i])}</span>
+            <small class="rain-chance">💧 ${rain == null ? "—" : `${rain}%`} rain</small>
+        `;
+        fragment.appendChild(card);
+    }
 
+    els.forecast.appendChild(fragment);
 }
 
+/* ------------------------- Local time ------------------------- */
 
-// =================================
-// WEATHER CONDITIONS
-// =================================
+function startLocationClock(timezone) {
+    if (clockInterval) clearInterval(clockInterval);
 
-function getWeatherCondition(
-    code
-) {
+    const update = () => {
+        try {
+            const now = new Date();
+            els.localTime.textContent = new Intl.DateTimeFormat(undefined, {
+                timeZone: timezone,
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            }).format(now);
 
-
-    if (code === 0) {
-
-        return {
-            text: "Clear Sky",
-            icon: "☀️"
-        };
-
-    }
-
-
-    if (code === 1) {
-
-        return {
-            text: "Mainly Clear",
-            icon: "🌤️"
-        };
-
-    }
-
-
-    if (code === 2) {
-
-        return {
-            text: "Partly Cloudy",
-            icon: "⛅"
-        };
-
-    }
-
-
-    if (code === 3) {
-
-        return {
-            text: "Cloudy",
-            icon: "☁️"
-        };
-
-    }
-
-
-    if (
-        code >= 45 &&
-        code <= 48
-    ) {
-
-        return {
-            text: "Foggy",
-            icon: "🌫️"
-        };
-
-    }
-
-
-    if (
-        code >= 51 &&
-        code <= 57
-    ) {
-
-        return {
-            text: "Drizzle",
-            icon: "🌦️"
-        };
-
-    }
-
-
-    if (
-        code >= 61 &&
-        code <= 67
-    ) {
-
-        return {
-            text: "Rain",
-            icon: "🌧️"
-        };
-
-    }
-
-
-    if (
-        code >= 71 &&
-        code <= 77
-    ) {
-
-        return {
-            text: "Snow",
-            icon: "❄️"
-        };
-
-    }
-
-
-    if (
-        code >= 80 &&
-        code <= 82
-    ) {
-
-        return {
-            text: "Rain Showers",
-            icon: "🌦️"
-        };
-
-    }
-
-
-    if (
-        code >= 95 &&
-        code <= 99
-    ) {
-
-        return {
-            text: "Thunderstorm",
-            icon: "⛈️"
-        };
-
-    }
-
-
-    return {
-
-        text: "Unknown Weather",
-
-        icon: "🌍"
-
+            els.localDate.textContent = new Intl.DateTimeFormat(undefined, {
+                timeZone: timezone,
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }).format(now);
+        } catch {
+            els.localTime.textContent = "--:--:--";
+            els.localDate.textContent = "Local time unavailable";
+        }
     };
 
+    update();
+    clockInterval = setInterval(update, 1000);
 }
 
+/* ------------------------- My location ------------------------- */
 
-// =================================
-// MY LOCATION
-// =================================
+function setupGeolocation() {
+    if (!els.locationBtn) return;
 
-locationBtn.addEventListener(
-    "click",
-    function () {
-
-
+    els.locationBtn.addEventListener("click", () => {
         if (!navigator.geolocation) {
-
-            message.textContent =
-                "Your browser does not support location.";
-
+            setMessage("Your browser does not support location services.", "error");
             return;
-
         }
 
-
-        message.textContent =
-            "Getting your location...";
-
+        setMessage("Requesting your location…");
 
         navigator.geolocation.getCurrentPosition(
-
-            function (position) {
-
-
-                const latitude =
-                    position.coords.latitude;
-
-
-                const longitude =
-                    position.coords.longitude;
-
-
-                getWeather(
-
-                    latitude,
-
-                    longitude,
-
-                    "Your Location",
-
-                    ""
-
-                );
-
+            async (position) => {
+                const { latitude, longitude } = position.coords;
+                await reverseGeocode(latitude, longitude);
             },
-
-
-            function () {
-
-                message.textContent =
-                    "Location permission was denied.";
-
-            }
-
+            (error) => {
+                const message = error.code === 1
+                    ? "Location permission was not granted. You can still search for a city."
+                    : "We couldn't get your location. Please try again or search for a city.";
+                setMessage(message, "error");
+            },
+            { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }
         );
+    });
+}
 
-    }
-);
+async function reverseGeocode(latitude, longitude) {
+    try {
+        const url = `${API.reverse}?latitude=${latitude}&longitude=${longitude}&language=en&format=json`;
+        const data = await fetchJson(url);
+        const place = data.results?.[0];
 
-
-// =================================
-// DARK / LIGHT MODE
-// =================================
-
-themeBtn.addEventListener(
-    "click",
-    function () {
-
-
-        document.body.classList.toggle(
-            "light-mode"
-        );
-
-
-        if (
-            document.body.classList.contains(
-                "light-mode"
-            )
-        ) {
-
-            themeBtn.textContent =
-                "☀️";
-
+        if (place) {
+            els.cityInput.value = place.name;
+            await loadWeather(latitude, longitude, place.name, place.country || "");
         } else {
+            await loadWeather(latitude, longitude, "Your location", "");
+        }
+    } catch {
+        await loadWeather(latitude, longitude, "Your location", "");
+    }
+}
 
-            themeBtn.textContent =
-                "🌙";
+/* ------------------------- Favorite cities ------------------------- */
 
+function setupFavorites() {
+    renderFavorites();
+
+    if (!els.saveCityBtn) return;
+
+    els.saveCityBtn.addEventListener("click", () => {
+        if (!currentLocation) {
+            setMessage("Search for a city before saving it.", "error");
+            return;
         }
 
+        const list = getFavorites();
+        const exists = list.some((city) =>
+            Math.abs(Number(city.latitude) - currentLocation.latitude) < 0.0001 &&
+            Math.abs(Number(city.longitude) - currentLocation.longitude) < 0.0001
+        );
+
+        if (exists) {
+            setMessage("This city is already in your favorites.");
+            return;
+        }
+
+        if (list.length >= 12) {
+            setMessage("You can save up to 12 favorite cities. Remove one to add another.", "error");
+            return;
+        }
+
+        list.push(currentLocation);
+        saveFavorites(list);
+        renderFavorites();
+        updateSaveButton();
+        setMessage(`${currentLocation.name} added to your favorites.`, "success");
+    });
+}
+
+function updateSaveButton() {
+    if (!els.saveCityBtn) return;
+
+    const saved = currentLocation && getFavorites().some((city) =>
+        Math.abs(Number(city.latitude) - currentLocation.latitude) < 0.0001 &&
+        Math.abs(Number(city.longitude) - currentLocation.longitude) < 0.0001
+    );
+
+    els.saveCityBtn.textContent = saved ? "★ Saved" : "☆ Save City";
+    els.saveCityBtn.setAttribute("aria-pressed", String(Boolean(saved)));
+}
+
+function renderFavorites() {
+    if (!els.favorites) return;
+
+    const list = getFavorites();
+    els.favorites.replaceChildren();
+
+    if (!list.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-favorites";
+        empty.textContent = "No favorite cities yet.";
+        els.favorites.appendChild(empty);
+        return;
     }
-);
+
+    list.forEach((city, index) => {
+        const card = document.createElement("article");
+        card.className = "favorite-card";
+
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        const country = document.createElement("small");
+        title.textContent = city.name;
+        country.textContent = city.country || "Saved location";
+        info.append(title, country);
+
+        const openButton = document.createElement("button");
+        openButton.className = "favorite-open";
+        openButton.type = "button";
+        openButton.textContent = "View";
+        openButton.addEventListener("click", () => {
+            els.cityInput.value = city.name;
+            loadWeather(city.latitude, city.longitude, city.name, city.country || "");
+        });
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "favorite-delete";
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label", `Remove ${city.name} from favorites`);
+        removeButton.addEventListener("click", () => {
+            const updated = getFavorites();
+            updated.splice(index, 1);
+            saveFavorites(updated);
+            renderFavorites();
+            updateSaveButton();
+            setMessage(`${city.name} removed from favorites.`);
+        });
+
+        card.append(info, openButton, removeButton);
+        els.favorites.appendChild(card);
+    });
+}
+
+/* ------------------------- Start app ------------------------- */
+
+function initClimaNow() {
+    setupWelcomeScreen();
+    setupSettings();
+    setupSeasonalTheme();
+    setupSearch();
+    setupGeolocation();
+    setupFavorites();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initClimaNow, { once: true });
+} else {
+    initClimaNow();
+}

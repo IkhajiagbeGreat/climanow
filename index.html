@@ -12,689 +12,928 @@
 
     <meta
         name="description"
-        content="ClimaNow — Live weather information, forecasts and local time for cities around the world."
+        content="ClimaNow gives you live weather, hourly forecasts, 7-day forecasts, local time, humidity, wind, sunrise and sunset for cities around the world."
     >
 
-    <title>ClimaNow — Live Weather</title>
+    <meta
+        name="keywords"
+        content="weather, weather forecast, live weather, today's weather, hourly weather, 7 day forecast, weather around the world, ClimaNow"
+    >
+
+    <meta
+        name="author"
+        content="ClimaNow"
+    >
+
+    <meta
+        name="robots"
+        content="index, follow"
+    >
+
+    <meta
+        property="og:title"
+        content="ClimaNow — Live Weather Around the World"
+    >
+
+    <meta
+        property="og:description"
+        content="Check live weather, hourly forecasts, 7-day forecasts and local time for cities around the world."
+    >
+
+    <meta
+        property="og:type"
+        content="website"
+    >
+
+    <meta
+        property="og:image"
+        content="https://ikhajiagbegreat.github.io/climanow/climanow-preview.png"
+    >
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ClimaNow — Your weather. Your world.">
+
+    <title>
+        ClimaNow — Live Weather & Forecasts
+    </title>
+
+    <link rel="canonical" href="https://ikhajiagbegreat.github.io/climanow/">
+    <meta name="theme-color" content="#07111f">
+    <meta property="og:url" content="https://ikhajiagbegreat.github.io/climanow/">
+    <meta property="og:site_name" content="ClimaNow">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ClimaNow — Live Weather & Forecasts">
+    <meta name="twitter:description" content="Explore current conditions, hourly weather and a 7-day forecast around the world.">
+    <meta name="twitter:image" content="https://ikhajiagbegreat.github.io/climanow/climanow-preview.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
 
     <link
         rel="stylesheet"
         href="style.css"
-   >
+    >
 
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ClimaNow",
+      "url": "https://ikhajiagbegreat.github.io/climanow/",
+      "description": "Current weather, hourly conditions, and seven-day forecasts for cities around the world."
+    }
+    </script>
 
 </head>
 
 
 <body>
 
-
-    <!-- =================================
-         WELCOME SCREEN
-    ================================== -->
-
-    <section
-        id="welcomeScreen"
-        class="welcome-screen"
-    >
-
-        <div class="welcome-glow"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 
-        <div class="welcome-content">
+<!-- =================================
+     WELCOME SCREEN
+================================= -->
 
+<section
+    id="welcomeScreen"
+    class="welcome-screen"
+>
 
-            <!-- =================================
-                 CLIMANOW TOY MASCOT
-            ================================== -->
+    <div class="welcome-glow"></div>
 
-            <div class="mascot-area">
+    <div class="welcome-content">
 
+        <div class="mascot-area">
 
-                <!-- HELLO BUBBLE -->
+            <div class="hello-bubble">
+                Hello! 👋
+            </div>
 
-                <div class="hello-bubble">
+            <div class="mascot-cloud">
 
-                    Hello!
+                <div class="cloud-part cloud-one"></div>
+                <div class="cloud-part cloud-two"></div>
+                <div class="cloud-part cloud-three"></div>
+                <div class="cloud-part cloud-four"></div>
+                <div class="cloud-part cloud-five"></div>
 
-                    <span>👋</span>
-
-                </div>
-
-
-                <!-- CLOUD -->
-
-                <div class="mascot-cloud">
-
-                    <div class="cloud-part cloud-one"></div>
-
-                    <div class="cloud-part cloud-two"></div>
-
-                    <div class="cloud-part cloud-three"></div>
-
-                    <div class="cloud-part cloud-four"></div>
-
-                    <div class="cloud-part cloud-five"></div>
-
-                    <div class="cloud-shadow"></div>
-
-                </div>
-
-
-                <!-- TOY -->
-
-                <div class="toy-character">
-
-
-                    <!-- BODY -->
-
-                    <div class="toy-body">
-
-                        <div class="toy-logo-dot"></div>
-
-                    </div>
-
-
-                    <!-- HEAD -->
-
-                    <div class="toy-head">
-
-                        <div class="toy-face">
-
-                            <span class="toy-eye left"></span>
-
-                            <span class="toy-eye right"></span>
-
-                            <span class="toy-smile"></span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- LEFT ARM -->
-
-                    <div class="toy-arm toy-arm-left">
-
-                        <div class="toy-hand"></div>
-
-                    </div>
-
-
-                    <!-- WAVING ARM -->
-
-                    <div class="toy-arm toy-arm-right">
-
-                        <div class="toy-hand">
-
-                            <span class="wave-line"></span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- LEGS -->
-
-                    <div class="toy-leg toy-leg-left"></div>
-
-                    <div class="toy-leg toy-leg-right"></div>
-
-
-                </div>
+                <div class="cloud-shadow"></div>
 
             </div>
 
 
-            <!-- =================================
-                 WELCOME TEXT
-            ================================== -->
+            <div class="toy-character">
 
-            <p class="welcome-label">
+                <div class="toy-body">
+                    <div class="toy-logo-dot"></div>
+                </div>
 
-                WELCOME TO
+                <div class="toy-head">
 
-            </p>
+                    <div class="toy-face">
 
+                        <span class="toy-eye left"></span>
+                        <span class="toy-eye right"></span>
 
-            <h1 class="welcome-logo">
+                        <span class="toy-smile"></span>
 
-                Clima<span>Now</span>
+                    </div>
 
-            </h1>
-
-
-            <p class="welcome-tagline">
-
-                Weather information,<br>
-
-                wherever you are.
-
-            </p>
+                </div>
 
 
-            <!-- FEATURES -->
+                <div class="toy-arm toy-arm-left">
 
-            <div class="welcome-features">
+                    <div class="toy-hand"></div>
 
-                <span>
-                    🌍 Live Weather
-                </span>
+                </div>
 
-                <span>
-                    🕐 Local Time
-                </span>
 
-                <span>
-                    📅 Forecasts
-                </span>
+                <div class="toy-arm toy-arm-right">
+
+                    <div class="toy-hand">
+
+                        <span class="wave-line"></span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="toy-leg toy-leg-left"></div>
+                <div class="toy-leg toy-leg-right"></div>
 
             </div>
-
-
-            <!-- CHRISTMAS -->
-
-            <div
-                id="welcomeChristmas"
-                class="welcome-christmas"
-            >
-
-                🎄 Merry Christmas from ClimaNow 🎄
-
-            </div>
-
-
-            <!-- ENTER -->
-
-            <button
-                id="enterBtn"
-                class="enter-btn"
-            >
-
-                Enter ClimaNow
-
-                <span>→</span>
-
-            </button>
-
-
-            <p class="welcome-footer">
-
-                Your weather. Your world.
-
-            </p>
-
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =================================
-         CHRISTMAS DECORATION
-    ================================== -->
-
-    <div
-        id="christmasLights"
-        class="christmas-lights"
-    ></div>
-
-
-    <div
-        id="snowContainer"
-        class="snow-container"
-    ></div>
-
-
-
-    <!-- =================================
-         NAVBAR
-    ================================== -->
-
-    <header class="navbar">
-
-
-        <div class="logo">
-
-            <span>☁️</span>
-
-            <strong>
-                ClimaNow
-            </strong>
 
         </div>
 
 
-        <nav>
+        <p class="welcome-label">
+            WELCOME TO
+        </p>
 
-            <a href="#weather">
-                Weather
-            </a>
 
-            <a href="#forecast-section">
-                Forecast
-            </a>
+        <h1 class="welcome-logo">
+            Clima<span>Now</span>
+        </h1>
 
-            <a href="#about">
-                About
-            </a>
 
-        </nav>
+        <p class="welcome-tagline">
+            Weather information,<br>
+            wherever you are.
+        </p>
+
+
+        <div class="welcome-features">
+
+            <span>🌍 Live Weather</span>
+            <span>⏰ Hourly Forecast</span>
+            <span>📅 7-Day Forecast</span>
+            <span>⭐ Favorite Cities</span>
+
+        </div>
+
+
+        <div
+            id="welcomeChristmas"
+            class="welcome-christmas"
+        >
+            🎄 Merry Christmas from ClimaNow 🎄
+        </div>
 
 
         <button
-            id="themeBtn"
-            class="theme-btn"
-            aria-label="Toggle theme"
+            type="button"
+            id="enterBtn"
+            class="enter-btn"
         >
 
-            🌙
+            Enter ClimaNow
+
+            <span>→</span>
 
         </button>
 
 
-    </header>
+        <p class="welcome-footer">
+            Your weather. Your world.
+        </p>
+
+    </div>
+
+</section>
 
 
+<!-- =================================
+     CHRISTMAS
+================================= -->
 
-    <!-- =================================
-         MAIN
-    ================================== -->
+<div
+    id="christmasLights"
+    class="christmas-lights"
+></div>
 
-    <main>
-
-
-        <!-- =================================
-             HERO
-        ================================== -->
-
-        <section class="hero">
-
-
-            <div
-                id="seasonBadge"
-                class="season-badge"
-            >
-
-                🎄 Christmas Season
-
-            </div>
+<div
+    id="snowContainer"
+    class="snow-container"
+></div>
 
 
-            <div class="hero-content">
+<!-- =================================
+     NAVBAR
+================================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <span>☁️</span>
+
+        <strong>
+            ClimaNow
+        </strong>
+
+    </div>
 
 
-                <p class="eyebrow">
+    <nav>
 
-                    LIVE WEATHER INFORMATION
+        <a href="#weather">
+            Weather
+        </a>
 
-                </p>
+        <a href="#hourly-section">
+            Hourly
+        </a>
 
+        <a href="#forecast-section">
+            Forecast
+        </a>
 
-                <h1>
+        <a href="#favorites-section">
+            Favorites
+        </a>
 
-                    Weather information,
+        <a href="#about">
+            About
+        </a>
 
-                    <span>
-                        wherever you are.
-                    </span>
-
-                </h1>
-
-
-                <p class="hero-text">
-
-                    Get accurate weather information,
-                    local time, forecasts and more
-                    for cities around the world.
-
-                </p>
+    </nav>
 
 
-                <div
-                    id="christmasMessage"
-                    class="christmas-message"
+    <div class="nav-actions">
+
+        <button
+            type="button"
+            id="unitBtn"
+            class="unit-btn"
+            type="button"
+            aria-label="Switch temperature units"
+        >
+            °C
+        </button>
+
+
+        <button
+            type="button"
+            id="themeBtn"
+            class="theme-btn"
+            type="button"
+            aria-label="Toggle theme"
+        >
+            🌙
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =================================
+     MAIN
+================================= -->
+
+<main id="main-content">
+
+
+<!-- =================================
+     HERO
+================================= -->
+
+<section class="hero">
+
+    <div
+        id="seasonBadge"
+        class="season-badge"
+    >
+        🎄 Christmas Season
+    </div>
+
+
+    <div class="hero-content">
+
+        <p class="eyebrow">
+            LIVE WEATHER INFORMATION
+        </p>
+
+
+        <h1>
+
+            Weather information,
+
+            <span>
+                wherever you are.
+            </span>
+
+        </h1>
+
+
+        <p class="hero-text">
+
+            Check live weather, hourly conditions,
+            7-day forecasts and local time for
+            cities around the world.
+
+        </p>
+
+
+        <div
+            id="christmasMessage"
+            class="christmas-message"
+        >
+            🎄 Merry Christmas from ClimaNow! 🎅
+        </div>
+
+
+        <div class="search-container">
+
+            <div class="search-box">
+
+                <input
+                    type="search"
+                    id="cityInput"
+                    placeholder="Search for a city..."
+                    autocomplete="off"
+                    aria-label="Search weather by city"
+                    aria-controls="suggestions"
+                    aria-autocomplete="list"
                 >
 
-                    🎄 Merry Christmas from ClimaNow! 🎅
-
-                </div>
-
-
-                <!-- SEARCH -->
-
-                <div class="search-container">
-
-
-                    <div class="search-box">
-
-
-                        <input
-                            type="text"
-                            id="cityInput"
-                            placeholder="Search for a city..."
-                            autocomplete="off"
-                        >
-
-
-                        <button id="searchBtn">
-
-                            Search
-
-                        </button>
-
-
-                    </div>
-
-
-                    <div
-                        id="suggestions"
-                        class="suggestions"
-                    ></div>
-
-
-                </div>
-
-
-                <button
-                    id="locationBtn"
-                    class="location-btn"
-                >
-
-                    📍 Use My Location
-
+                <button id="searchBtn" type="button">
+                    Search
                 </button>
 
-
-                <p id="message"></p>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================
-             CURRENT WEATHER
-        ================================== -->
-
-        <section
-            id="weather"
-            class="weather-section"
-        >
-
-
-            <div class="current-weather">
-
-
-                <div class="weather-heading">
-
-
-                    <div>
-
-
-                        <p class="small-label">
-
-                            CURRENT WEATHER
-
-                        </p>
-
-
-                        <h2 id="cityName">
-
-                            Search for a city
-
-                        </h2>
-
-
-                        <div class="local-time">
-
-                            🕐
-
-                            <span id="localTime">
-
-                                --:--:--
-
-                            </span>
-
-                        </div>
-
-
-                        <p id="localDate">
-
-                            --
-
-                        </p>
-
-
-                    </div>
-
-
-                    <div
-                        id="weatherIcon"
-                        class="weather-icon"
-                    >
-
-                        🌍
-
-                    </div>
-
-
-                </div>
-
-
-
-                <div class="temperature-area">
-
-
-                    <h3 id="temperature">
-
-                        --°C
-
-                    </h3>
-
-
-                    <p id="condition">
-
-                        Weather information will appear here
-
-                    </p>
-
-
-                </div>
-
-
-
-                <div class="weather-details">
-
-
-                    <div class="detail-card">
-
-                        <span>💧</span>
-
-                        <p>Humidity</p>
-
-                        <strong id="humidity">
-                            --%
-                        </strong>
-
-                    </div>
-
-
-                    <div class="detail-card">
-
-                        <span>💨</span>
-
-                        <p>Wind</p>
-
-                        <strong id="wind">
-                            -- km/h
-                        </strong>
-
-                    </div>
-
-
-                    <div class="detail-card">
-
-                        <span>🌡️</span>
-
-                        <p>Feels Like</p>
-
-                        <strong id="feelsLike">
-                            --°C
-                        </strong>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <div class="sun-info">
-
-
-                    <div>
-
-                        <span>🌅</span>
-
-                        <p>Sunrise</p>
-
-                        <strong id="sunrise">
-                            --:--
-                        </strong>
-
-                    </div>
-
-
-                    <div>
-
-                        <span>🌇</span>
-
-                        <p>Sunset</p>
-
-                        <strong id="sunset">
-                            --:--
-                        </strong>
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================
-             FORECAST
-        ================================== -->
-
-        <section
-            id="forecast-section"
-            class="forecast-section"
-        >
-
-
-            <div class="section-heading">
-
-                <p class="small-label">
-                    WEATHER OUTLOOK
-                </p>
-
-                <h2>
-                    5-Day Forecast
-                </h2>
-
             </div>
 
 
-            <div
-                id="forecast"
-                class="forecast"
-            >
-
-                <p>
-                    Search for a city to see the forecast.
-                </p>
-
-            </div>
-
-
-        </section>
-
-
-
-        <!-- =================================
-             ABOUT
-        ================================== -->
-
-        <section
-            id="about"
-            class="about-section"
-        >
-
-            <p class="small-label">
-                ABOUT CLIMANOW
-            </p>
-
-
-            <h2>
-                Weather made simple.
-            </h2>
-
-
-            <p>
-
-                ClimaNow gives you quick access to
-                current weather conditions, local time
-                and upcoming forecasts for locations
-                around the world.
-
-            </p>
-
-
-        </section>
-
-
-    </main>
-
-
-
-    <!-- =================================
-         FOOTER
-    ================================== -->
-
-    <footer>
-
-        <div class="footer-logo">
-
-            ☁️ ClimaNow
+            <div id="suggestions" class="suggestions" role="listbox" aria-label="City suggestions"></div>
 
         </div>
 
 
-        <p>
-            Weather data provided by Open-Meteo
+        <div class="hero-buttons">
+
+            <button
+                id="locationBtn"
+                class="location-btn"
+                type="button"
+            >
+                📍 Use My Location
+            </button>
+
+            <button
+                id="saveCityBtn"
+                class="save-city-btn"
+                type="button"
+            >
+                ☆ Save City
+            </button>
+
+        </div>
+
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     CURRENT WEATHER
+================================= -->
+
+<section
+    id="weather"
+    class="weather-section"
+>
+
+    <div class="current-weather">
+
+
+        <div class="weather-heading">
+
+            <div>
+
+                <p class="small-label">
+                    CURRENT WEATHER
+                </p>
+
+
+                <h2 id="cityName">
+                    Search for a city
+                </h2>
+
+
+                <div class="local-time">
+
+                    🕐
+
+                    <span id="localTime">
+                        --:--:--
+                    </span>
+
+                </div>
+
+
+                <p id="localDate">
+                    --
+                </p>
+
+            </div>
+
+
+            <div
+                id="weatherIcon"
+                class="weather-icon"
+            >
+                🌍
+            </div>
+
+        </div>
+
+
+        <div class="temperature-area">
+
+            <h3 id="temperature">
+                --°C
+            </h3>
+
+            <p id="condition">
+                Weather information will appear here
+            </p>
+
+        </div>
+
+
+        <div class="weather-details">
+
+            <div class="detail-card">
+
+                <span>💧</span>
+
+                <p>
+                    Humidity
+                </p>
+
+                <strong id="humidity">
+                    --%
+                </strong>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <span>💨</span>
+
+                <p>
+                    Wind
+                </p>
+
+                <strong id="wind">
+                    -- km/h
+                </strong>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <span>🌡️</span>
+
+                <p>
+                    Feels Like
+                </p>
+
+                <strong id="feelsLike">
+                    --°C
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="sun-info">
+
+            <div>
+
+                <span>🌅</span>
+
+                <p>
+                    Sunrise
+                </p>
+
+                <strong id="sunrise">
+                    --:--
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>🌇</span>
+
+                <p>
+                    Sunset
+                </p>
+
+                <strong id="sunset">
+                    --:--
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     HOURLY
+================================= -->
+
+<section
+    id="hourly-section"
+    class="hourly-section"
+>
+
+    <div class="section-heading">
+
+        <p class="small-label">
+            HOURLY WEATHER
         </p>
 
+        <h2>
+            Today's Forecast
+        </h2>
 
-        <p>
-            © 2026 ClimaNow. All rights reserved.
+        <p class="section-description">
+            See how the weather changes throughout the day.
         </p>
 
-    </footer>
+    </div>
 
 
+    <div id="hourly" class="hourly" aria-live="polite">
 
-    <script src="index.js"></script>
+        <p>
+            Search for a city to see hourly weather.
+        </p>
 
+    </div>
+
+</section>
+
+
+<!-- =================================
+     7 DAY FORECAST
+================================= -->
+
+<section
+    id="forecast-section"
+    class="forecast-section"
+>
+
+    <div class="section-heading">
+
+        <p class="small-label">
+            WEATHER OUTLOOK
+        </p>
+
+        <h2>
+            7-Day Forecast
+        </h2>
+
+        <p class="section-description">
+            Plan your week with the upcoming weather forecast.
+        </p>
+
+    </div>
+
+
+    <div id="forecast" class="forecast" aria-live="polite">
+
+        <p>
+            Search for a city to see the forecast.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     FAVORITES
+================================= -->
+
+<section
+    id="favorites-section"
+    class="favorites-section"
+>
+
+    <div class="section-heading">
+
+        <p class="small-label">
+            YOUR CITIES
+        </p>
+
+        <h2>
+            Favorite Cities
+        </h2>
+
+        <p class="section-description">
+            Save cities you check often for quick access.
+        </p>
+
+    </div>
+
+
+    <div
+        id="favorites"
+        class="favorites"
+    >
+
+        <p class="empty-favorites">
+            No favorite cities yet.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     WEATHER TIPS
+================================= -->
+
+<section class="tips-section">
+
+    <div class="section-heading">
+
+        <p class="small-label">
+            WEATHER GUIDE
+        </p>
+
+        <h2>
+            Make the most of your forecast.
+        </h2>
+
+    </div>
+
+
+    <div class="tips-grid">
+
+        <div class="tip-card">
+
+            <span>
+                🌧️
+            </span>
+
+            <h3>
+                Rainy weather?
+            </h3>
+
+            <p>
+                Check the hourly forecast to see
+                when rain is most likely during the day.
+            </p>
+
+        </div>
+
+
+        <div class="tip-card">
+
+            <span>
+                ☀️
+            </span>
+
+            <h3>
+                Planning your day?
+            </h3>
+
+            <p>
+                Check temperature, wind and
+                feels-like conditions before heading out.
+            </p>
+
+        </div>
+
+
+        <div class="tip-card">
+
+            <span>
+                🌍
+            </span>
+
+            <h3>
+                Traveling?
+            </h3>
+
+            <p>
+                Search your destination and check
+                its local time and upcoming forecast.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     FAQ / SEO CONTENT
+================================= -->
+
+<section class="faq-section">
+
+    <div class="section-heading">
+
+        <p class="small-label">
+            WEATHER QUESTIONS
+        </p>
+
+        <h2>
+            Frequently Asked Questions
+        </h2>
+
+    </div>
+
+
+    <div class="faq-list">
+
+        <details>
+
+            <summary>
+                How can I check the weather in my city?
+            </summary>
+
+            <p>
+                Enter your city in the ClimaNow search box.
+                You can also use the location button to
+                check weather for your current location.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Can I check weather for another country?
+            </summary>
+
+            <p>
+                Yes. Search for almost any city around
+                the world to view its current weather,
+                local time and forecast.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Does ClimaNow show hourly weather?
+            </summary>
+
+            <p>
+                Yes. ClimaNow provides an hourly forecast
+                so you can see how conditions are expected
+                to change throughout the day.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Does ClimaNow have a 7-day forecast?
+            </summary>
+
+            <p>
+                Yes. After searching for a city,
+                ClimaNow displays a seven-day forecast
+                with expected high and low temperatures.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Can I save my favorite cities?
+            </summary>
+
+            <p>
+                Yes. Use the Save City button after
+                searching for a location. Your favorite
+                cities are saved in your browser.
+            </p>
+
+        </details>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     ABOUT
+================================= -->
+
+<section
+    id="about"
+    class="about-section"
+>
+
+    <p class="small-label">
+        ABOUT CLIMANOW
+    </p>
+
+
+    <h2>
+        Weather made simple.
+    </h2>
+
+
+    <p>
+
+        ClimaNow gives you quick access to
+        current weather conditions, hourly weather,
+        seven-day forecasts, local time, humidity,
+        wind, sunrise and sunset for locations
+        around the world.
+
+    </p>
+
+</section>
+
+
+</main>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        ☁️ ClimaNow
+    </div>
+
+
+    <p>
+        Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+    </p>
+
+
+    <p>
+        Live weather information for cities around the world.
+    </p>
+
+
+    <p>
+        © 2026 ClimaNow. All rights reserved.
+    </p>
+
+</footer>
+
+
+<script src="index.js" defer></script>
 
 </body>
 
