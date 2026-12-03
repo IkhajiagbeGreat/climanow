@@ -9,7 +9,7 @@
   const safeSet = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
   function addStyles() {
     if (!document.querySelector('link[data-clima-pwa-css]')) {
-      const link=document.createElement('link'); link.rel='stylesheet'; link.href='pwa.css'; link.dataset.climaPwaCss='true'; document.head.appendChild(link);
+      const link=document.createElement('link'); link.rel='stylesheet'; link.href='./pwa.css'; link.dataset.climaPwaCss='true'; document.head.appendChild(link);
     }
   }
   function updateCharacterImage(panel) {
@@ -17,7 +17,7 @@
     const gender=panel.querySelector('#climaGender')?.value || 'male';
     const image=panel.querySelector('.clima-person img');
     if (!image) return;
-    const path=`characters/${gender}-${companionWeather}.webp`;
+    const path=`./characters/${gender}-${companionWeather}.webp`;
     const preload=new Image();
     preload.onload=()=>{ image.src=path; image.alt=`${gender==='female'?'Female':'Male'} ClimaNow companion in ${companionWeather} weather outfit`; image.classList.remove('is-changing'); };
     preload.onerror=()=>{ image.classList.remove('is-changing'); console.warn('ClimaNow companion image missing:',path); };
@@ -50,9 +50,17 @@
   };
   function addInstallButton(){if(document.querySelector('.clima-install-fixed')||isStandalone())return;const b=document.createElement('button');b.className='clima-install-fixed';b.type='button';b.textContent='＋ Install ClimaNow';b.addEventListener('click',showInstall);document.body.appendChild(b);}
   function closePopup(){document.querySelector('.clima-install-overlay')?.remove();}
-  async function showInstall(){closePopup();const overlay=document.createElement('div');overlay.className='clima-install-overlay';overlay.innerHTML=`<div class="clima-install-card" role="dialog" aria-modal="true" aria-labelledby="climaInstallTitle"><button class="clima-install-close" aria-label="Close">×</button><img class="clima-install-logo" src="icons/icon-192.png" alt="ClimaNow"><h2 id="climaInstallTitle">Take your weather everywhere</h2><p>Install ClimaNow for a faster, app-like weather experience on your device.</p><div class="clima-install-actions"><button class="clima-install-primary">Install ClimaNow</button><button class="clima-install-later">Maybe later</button></div></div>`;document.body.appendChild(overlay);const dismiss=()=>{safeSet(dismissedKey,'yes');closePopup();};overlay.querySelector('.clima-install-close').onclick=dismiss;overlay.querySelector('.clima-install-later').onclick=dismiss;overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss();});overlay.querySelector('.clima-install-primary').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;closePopup();}else if(isIOS()){overlay.querySelector('.clima-install-card p').textContent='On iPhone or iPad: tap Share in Safari, then choose “Add to Home Screen”.';}else{overlay.querySelector('.clima-install-card p').textContent='Open your browser menu and choose “Install app” or “Add to Home Screen” if available.';}};}
+  async function showInstall(){closePopup();const overlay=document.createElement('div');overlay.className='clima-install-overlay';overlay.innerHTML=`<div class="clima-install-card" role="dialog" aria-modal="true" aria-labelledby="climaInstallTitle"><button class="clima-install-close" aria-label="Close">×</button><img class="clima-install-logo" src="icons/icon-192.png" alt="ClimaNow"><h2 id="climaInstallTitle">Take your weather everywhere</h2><p>Keep ClimaNow close by. The website can be installed as an app; native home-screen weather widgets are a separate feature and are not available to install yet.</p><div class="clima-install-platform"></div><div class="clima-install-actions"><button class="clima-install-primary">Install ClimaNow</button><button class="clima-install-later">Maybe later</button></div></div>`;document.body.appendChild(overlay);
+    const platform=overlay.querySelector('.clima-install-platform');
+    const ua=navigator.userAgent;
+    if (/Android/i.test(ua)) platform.textContent='Android: install ClimaNow from your browser menu. A dedicated Android home-screen widget is planned separately.';
+    else if (isIOS) platform.textContent='iPhone/iPad: use Safari Share → Add to Home Screen. A native iOS weather widget is not included in this website install.';
+    else if (/Windows/i.test(ua)) platform.textContent='Windows: use the browser menu → Install ClimaNow. This creates the app window, not a floating desktop widget.';
+    else platform.textContent='Install the ClimaNow website as an app where your browser supports it. Dedicated device widgets are a separate future build.';
+    const dismiss=()=>{safeSet(dismissedKey,'yes');closePopup();};overlay.querySelector('.clima-install-close').onclick=dismiss;overlay.querySelector('.clima-install-later').onclick=dismiss;overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss();});overlay.querySelector('.clima-install-primary').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;closePopup();}else if(isIOS()){overlay.querySelector('.clima-install-card p').textContent='On iPhone or iPad: tap Share in Safari, then choose “Add to Home Screen”.';}else{overlay.querySelector('.clima-install-card p').textContent='Open your browser menu and choose “Install app” or “Add to Home Screen” if available.';}};}
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
   window.addEventListener('appinstalled',()=>{closePopup();document.querySelector('.clima-install-fixed')?.remove();});
-  function start(){addStyles();createCompanion();addInstallButton();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('service-worker.js').catch(e=>console.info('ClimaNow offline support unavailable:',e));if(!isStandalone()&&!safeGet(dismissedKey)){setTimeout(()=>{if(!isStandalone()&&!safeGet(dismissedKey))showInstall();},20000);}}
+  function start(){addStyles();createCompanion();addInstallButton();
+    document.getElementById('openWidgetInfo')?.addEventListener('click', showInstall);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('service-worker.js').catch(e=>console.info('ClimaNow offline support unavailable:',e));if(!isStandalone()&&!safeGet(dismissedKey)){setTimeout(()=>{if(!isStandalone()&&!safeGet(dismissedKey))showInstall();},20000);}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

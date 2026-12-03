@@ -207,16 +207,20 @@
         </div>
 
 
+        <div class="welcome-name-box">
+            <label for="visitorName">What should we call you?</label>
+            <input id="visitorName" type="text" maxlength="24"
+                   placeholder="Enter your name" autocomplete="given-name">
+            <p id="welcomeNameError" class="welcome-name-error" role="status"></p>
+        </div>
+
         <button
             type="button"
             id="enterBtn"
             class="enter-btn"
         >
-
             Enter ClimaNow
-
             <span>→</span>
-
         </button>
 
 
@@ -282,6 +286,7 @@
         <a href="#about">
             About
         </a>
+        <button type="button" class="clima-widget-link" id="openWidgetInfo">Get Widget</button>
 
     </nav>
 
@@ -337,7 +342,7 @@
 
     <div class="hero-content">
 
-        <p class="eyebrow">
+        <p class="eyebrow" id="personalGreeting">
             LIVE WEATHER INFORMATION
         </p>
 

@@ -1,0 +1,23 @@
+CLIMANOW COMPLETE WEBSITE UPDATE
+
+WHAT'S INCLUDED
+- Personal welcome screen: asks visitors for their name and remembers it on that device.
+- Personal greeting in the homepage hero.
+- Weather companion character artwork for male/female choices and sunny/rainy/cold/windy outfits.
+- Companion outfit switches when live weather data loads.
+- Install/Get Widget popup with platform-specific guidance.
+- Existing weather search, forecasts, favorites, theme and temperature controls retained.
+- Updated service-worker cache version.
+
+HOW TO INSTALL THE UPDATE
+1. Extract this ZIP.
+2. Open your existing ClimaNow repository folder in VS Code.
+3. Replace the matching website files with ALL files from this package.
+4. Keep the characters folder and all eight .webp images in the same location.
+5. Commit and push the changes to GitHub Pages.
+6. After deployment, open the website and hard-refresh (Ctrl + Shift + R). If an older PWA is installed, close it and reopen it after the site updates.
+
+IMPORTANT
+- The name is stored locally in the visitor's browser; it is not sent to a server.
+- Website installation is supported where the browser offers it. A real native Android/iOS/Windows desktop widget needs separate platform app development; this popup does not claim to install one.
+- The weather companion's current outfit is selected from the live weather response.
