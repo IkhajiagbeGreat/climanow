@@ -48,16 +48,60 @@
     updateCharacterImage(panel);
     const node=panel.querySelector('.clima-companion-message'); if(node)node.textContent=`${message} Current condition: ${description||'Weather updated'}.`;
   };
-  function addInstallButton(){if(document.querySelector('.clima-install-fixed')||isStandalone())return;const b=document.createElement('button');b.className='clima-install-fixed';b.type='button';b.textContent='＋ Install ClimaNow';b.addEventListener('click',showInstall);document.body.appendChild(b);}
+  function addInstallButton(){if(document.querySelector('.clima-install-fixed')||isStandalone())return;const b=document.createElement('button');b.className='clima-install-fixed';b.type='button';b.textContent='＋ Get Widget';b.addEventListener('click',showInstall);document.body.appendChild(b);}
   function closePopup(){document.querySelector('.clima-install-overlay')?.remove();}
-  async function showInstall(){closePopup();const overlay=document.createElement('div');overlay.className='clima-install-overlay';overlay.innerHTML=`<div class="clima-install-card" role="dialog" aria-modal="true" aria-labelledby="climaInstallTitle"><button class="clima-install-close" aria-label="Close">×</button><img class="clima-install-logo" src="icons/icon-192.png" alt="ClimaNow"><h2 id="climaInstallTitle">Take your weather everywhere</h2><p>Keep ClimaNow close by. The website can be installed as an app; native home-screen weather widgets are a separate feature and are not available to install yet.</p><div class="clima-install-platform"></div><div class="clima-install-actions"><button class="clima-install-primary">Install ClimaNow</button><button class="clima-install-later">Maybe later</button></div></div>`;document.body.appendChild(overlay);
+  function showInstall(){
+    closePopup();
+    const overlay=document.createElement('div');
+    overlay.className='clima-install-overlay';
+    overlay.innerHTML=`<div class="clima-install-card" role="dialog" aria-modal="true" aria-labelledby="climaInstallTitle"><button class="clima-install-close" type="button" aria-label="Close">×</button><img class="clima-install-logo" src="./icons/icon-192.png" alt="ClimaNow"><h2 id="climaInstallTitle">Get ClimaNow</h2><p class="clima-install-intro">Add ClimaNow to your device for quick access to your weather.</p><div class="clima-install-platform" aria-live="polite"></div><div class="clima-install-actions"><button type="button" class="clima-install-primary">Install ClimaNow</button><button type="button" class="clima-install-later">Close</button></div></div>`;
+    document.body.appendChild(overlay);
     const platform=overlay.querySelector('.clima-install-platform');
+    const primary=overlay.querySelector('.clima-install-primary');
     const ua=navigator.userAgent;
-    if (/Android/i.test(ua)) platform.textContent='Android: install ClimaNow from your browser menu. A dedicated Android home-screen widget is planned separately.';
-    else if (isIOS) platform.textContent='iPhone/iPad: use Safari Share → Add to Home Screen. A native iOS weather widget is not included in this website install.';
-    else if (/Windows/i.test(ua)) platform.textContent='Windows: use the browser menu → Install ClimaNow. This creates the app window, not a floating desktop widget.';
-    else platform.textContent='Install the ClimaNow website as an app where your browser supports it. Dedicated device widgets are a separate future build.';
-    const dismiss=()=>{safeSet(dismissedKey,'yes');closePopup();};overlay.querySelector('.clima-install-close').onclick=dismiss;overlay.querySelector('.clima-install-later').onclick=dismiss;overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss();});overlay.querySelector('.clima-install-primary').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;closePopup();}else if(isIOS()){overlay.querySelector('.clima-install-card p').textContent='On iPhone or iPad: tap Share in Safari, then choose “Add to Home Screen”.';}else{overlay.querySelector('.clima-install-card p').textContent='Open your browser menu and choose “Install app” or “Add to Home Screen” if available.';}};}
+    const isWindows=/Windows/i.test(ua);
+    const isAndroid=/Android/i.test(ua);
+    if(isIOS){
+      platform.textContent='iPhone or iPad: open this site in Safari, tap Share, then choose “Add to Home Screen”.';
+    }else if(isWindows){
+      platform.textContent='Windows: in Chrome or Edge, open the browser menu (⋮) and choose “Install ClimaNow” or “Apps → Install this site as an app”.';
+    }else if(isAndroid){
+      platform.textContent='Android: open the browser menu (⋮) and tap “Install app” or “Add to Home screen”.';
+    }else{
+      platform.textContent='Open your browser menu and look for “Install app” or “Add to Home Screen”.';
+    }
+    const dismiss=()=>{safeSet(dismissedKey,'yes');closePopup();};
+    overlay.querySelector('.clima-install-close').addEventListener('click',dismiss);
+    overlay.querySelector('.clima-install-later').addEventListener('click',dismiss);
+    overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss();});
+    primary.addEventListener('click',async()=>{
+      if(installPrompt){
+        const promptEvent=installPrompt;
+        installPrompt=null;
+        try{
+          await promptEvent.prompt();
+          const choice=await promptEvent.userChoice;
+          if(choice && choice.outcome==='accepted'){
+            platform.textContent='ClimaNow installation was accepted. Follow any browser confirmation to finish.';
+            primary.textContent='Done';
+            primary.onclick=dismiss;
+          }else{
+            platform.textContent='Installation was not completed. You can install later from your browser menu.';
+            primary.textContent='Got it';
+            primary.onclick=dismiss;
+          }
+        }catch(error){
+          platform.textContent='Your browser could not open the install prompt. Use the browser menu instructions above.';
+          primary.textContent='Got it';
+          primary.onclick=dismiss;
+        }
+      }else{
+        platform.textContent += ' This website install creates an app-style shortcut/window. A separate floating desktop or phone weather widget is not included yet.';
+        primary.textContent='Got it';
+        primary.onclick=dismiss;
+      }
+    });
+  }
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
   window.addEventListener('appinstalled',()=>{closePopup();document.querySelector('.clima-install-fixed')?.remove();});
   function start(){addStyles();createCompanion();addInstallButton();

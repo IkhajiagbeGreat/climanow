@@ -1,0 +1,11 @@
+CLIMANOW — GET WIDGET / INSTALL FIX
+
+The Get Widget button now opens working install guidance and uses the browser install prompt when available.
+
+On Windows (Chrome or Edge): open the browser menu (three dots) and choose Install ClimaNow, or Apps > Install this site as an app.
+On Android: open the browser menu and choose Install app / Add to Home screen.
+On iPhone/iPad: open the site in Safari, tap Share, then Add to Home Screen.
+
+IMPORTANT: This installs ClimaNow as a web app or shortcut. It does NOT install a separate floating desktop/home-screen weather widget. That requires a separate native widget build.
+
+DEPLOY: Extract this ZIP and copy all files/folders into the root of your existing GitHub Pages project, replacing matching files. Keep the characters/ and icons/ folders. Commit/push, then open the live site and press Ctrl+Shift+R.
